@@ -83,6 +83,7 @@
 
 	function handleKey(event: KeyboardEvent) {
 		if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || !ready) return;
+		if (document.querySelector('[role="dialog"]')) return;
 		const target = event.target;
 		if (target instanceof HTMLElement) {
 			if (target.closest('input, textarea, select, a, [contenteditable="true"]')) return;
@@ -184,7 +185,7 @@
 	<details class="how-to">
 		<summary>How to play & weapon list</summary>
 		<p>Find a Destiny 2 weapon in six tries. Every answer has at most eight letters. Leave out spaces and punctuation, and type JOTUNN for Jötunn. Guesses can be any letters of the right length; you don’t have to guess a weapon from the list.</p>
-		<p>Green ✓ means the right letter in the right spot. Gold • means the letter belongs elsewhere. Gray × means there are no remaining copies of that letter. Your next-length selection takes effect when you choose a new weapon. Giving up after a guess counts as a loss and ends your streak.</p>
+		<p>Teal ✓ means the right letter in the right spot. Amber • means the letter belongs elsewhere. Slate × means there are no remaining copies of that letter. Your next-length selection takes effect when you choose a new weapon. Giving up after a guess counts as a loss and ends your streak.</p>
 		<p>Want a reference? These {weaponPool(nextLength).length} weapons are in the selected pool:</p>
 		<p class="weapon-list">{weaponPool(nextLength).map(({ name }) => name).join(' · ')}</p>
 		<p class="source-note">A curated local arsenal, with names from Destiny 2. References: <a href="https://www.bungie.net/7/en/News/Article/destiny_2_update_8_0_0_1" target="_blank" rel="noreferrer">Bungie weapon notes</a> and <a href="https://www.bungie.net/7/en-us/News/Article/destiny_update_9_7_0" target="_blank" rel="noreferrer">Bungie update notes</a>.</p>
@@ -227,9 +228,9 @@
 	.tile.filled { border-color: var(--warm); }
 	.tile small { position: absolute; right: 2px; bottom: 1px; font-size: 0.55rem; }
 	.tile.correct, .tile.present, .tile.absent { border-color: transparent; }
-	.correct { background: #476b32; color: #fff9ed; }
-	.present { background: #866323; color: #fff9ed; }
-	.absent { background: #393b40; color: #fff9ed; }
+	.correct { background: var(--accent-data); color: var(--bg-paper); }
+	.present { background: var(--accent-amber); color: var(--bg-paper); }
+	.absent { background: var(--bg-surface-2); color: var(--ink-muted); }
 	.status { min-height: 66px; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 0.65rem; color: var(--text-muted); overflow-wrap: anywhere; padding: 0.7rem 0; }
 	.result { color: var(--accent); font-size: 0.8rem; margin-bottom: 0.3rem; }
 	.keyboard { display: grid; gap: 6px; }

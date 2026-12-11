@@ -25,23 +25,25 @@
 	<!-- IndieWeb h-entry -->
 	<article class="h-entry">
 		<header class="post-header">
-			<div class="post-meta">
+			<div class="doc-strip">
+				<span class="doc-code">DOC // FIELD NOTE</span>
 				<time class="dt-published" datetime={data.metadata.date}>
 					{formatDate(data.metadata.date)}
 				</time>
-				{#if data.metadata.tags?.length}
-					<div class="tags">
-						{#each data.metadata.tags as tag}
-							<span class="tag p-category">{tag}</span>
-						{/each}
-					</div>
-				{/if}
 			</div>
 
 			<h1 class="p-name">{data.metadata.title}</h1>
 
 			{#if data.metadata.description}
 				<p class="description p-summary">{data.metadata.description}</p>
+			{/if}
+
+			{#if data.metadata.tags?.length}
+				<div class="tags">
+					{#each data.metadata.tags as tag}
+						<span class="tag p-category">{tag}</span>
+					{/each}
+				</div>
 			{/if}
 		</header>
 
@@ -73,27 +75,38 @@
 	.post-header {
 		margin-bottom: 3rem;
 		padding-bottom: 2rem;
-		border-bottom: 1px solid var(--border);
+		border-bottom: 1px solid var(--rule-hairline);
 	}
 
-	.post-meta {
+	.doc-strip {
 		display: flex;
 		align-items: center;
+		justify-content: space-between;
 		gap: 0.75rem;
-		margin-bottom: 1rem;
+		padding-bottom: 0.75rem;
+		margin-bottom: 1.5rem;
+		border-bottom: 1px solid var(--rule-hairline);
 		flex-wrap: wrap;
+	}
+
+	.doc-code {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.1em;
+		color: var(--accent-data);
 	}
 
 	time {
 		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--text-muted);
+		font-size: 0.76rem;
+		color: var(--ink-muted);
 	}
 
 	.tags {
 		display: flex;
-		gap: 0.3rem;
+		gap: 0.35rem;
 		flex-wrap: wrap;
+		margin-top: 1.25rem;
 	}
 
 	h1 {
@@ -104,10 +117,11 @@
 	}
 
 	.description {
-		font-size: 1.1rem;
-		color: var(--text-muted);
-		line-height: 1.6;
-		max-width: 56ch;
+		font-family: var(--font-reading);
+		font-size: 1.2rem;
+		color: var(--ink-muted);
+		line-height: 1.65;
+		max-width: 60ch;
 	}
 
 	.post-footer {

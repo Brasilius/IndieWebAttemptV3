@@ -1,5 +1,5 @@
 <script lang="ts">
-	import LaunchScene from '$lib/components/LaunchScene.svelte';
+	import StarMapHero from '$lib/components/StarMapHero.svelte';
 	import PostCard from '$lib/components/PostCard.svelte';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import type { PageData } from './$types';
@@ -17,11 +17,11 @@
 	<meta property="og:url" content="https://nielslarsen.dev/" />
 </svelte:head>
 
-<LaunchScene />
+<StarMapHero />
 
 <div class="container ground-content" id="on-the-ground" tabindex="-1">
 	<div class="ground-intro">
-		<p class="ground-label">BACK ON THE GROUND</p>
+		<p class="ground-label"><span class="index-tag">SEC. 01</span> BACK ON THE GROUND</p>
 		<h2>A few things in my orbit.</h2>
 		<p>I work across the stack, from embedded systems to finite element analysis, computational fluid dynamics, and astrodynamics. This is where I keep what I’m building, learning, and figuring out along the way.</p>
 		<a href="https://www.instagram.com/leoo.dev/" rel="me noopener" target="_blank">Field notes on Instagram ↗</a>
@@ -29,10 +29,13 @@
 
 	<!-- Currently section -->
 	<section class="currently">
-		<h2 class="section-label">
-			<span class="dot" aria-hidden="true"></span>
-			currently
-		</h2>
+		<div class="telemetry-header">
+			<h2 class="section-label">
+				<span class="dot" aria-hidden="true"></span>
+				currently
+			</h2>
+			<span class="telemetry-code">STATUS // ACTIVE</span>
+		</div>
 		<ul>
 			<li><span class="key">reading</span> <span class="val">The Fourth Wing by Rebecca Yarros</span></li>
 			<li><span class="key">building</span> <span class="val">Resilient radio systems</span></li>
@@ -49,6 +52,7 @@
 		<div class="section-header">
 			<h2 class="section-label">
 				<span class="dot" aria-hidden="true"></span>
+				<span class="index-tag">SEC. 02</span>
 				recent projects
 			</h2>
 			<a href="/projects" class="see-all">all projects →</a>
@@ -72,6 +76,7 @@
 		<div class="section-header">
 			<h2 class="section-label">
 				<span class="dot" aria-hidden="true"></span>
+				<span class="index-tag">SEC. 03</span>
 				recent writing
 			</h2>
 			<a href="/blog" class="see-all">all posts →</a>
@@ -107,57 +112,86 @@
 	.ground-intro { max-width: 68ch; }
 	.currently {
 		margin-top: 2rem;
-		padding: clamp(1.25rem, 2.5vw, 2.5rem);
-		border: 1px solid var(--border);
-		background: var(--surface);
-		box-shadow: 4px 4px 0 var(--border);
+		padding: clamp(1.25rem, 2.5vw, 2rem);
+		border: 1px solid var(--rule-hairline);
+		border-top: 2px solid var(--accent-data);
+		background: var(--bg-surface);
 		align-self: start;
 	}
 
+	.telemetry-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding-bottom: 0.85rem;
+		margin-bottom: 1rem;
+		border-bottom: 1px solid var(--rule-hairline);
+	}
+
+	.telemetry-code {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.08em;
+		color: var(--accent-data);
+	}
+
+	.index-tag {
+		color: var(--accent-data);
+		margin-right: 0.35rem;
+	}
+
 	.ground-intro h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 1rem; }
-	.ground-intro p:not(.ground-label) { color: var(--text-muted); line-height: 1.8; }
-	.ground-label { font: 0.65rem var(--font-mono); letter-spacing: 0.13em; color: var(--accent); margin-bottom: 1rem; }
-	.ground-intro a { display: inline-block; margin-top: 1rem; font: 0.75rem var(--font-mono); }
+	.ground-intro p:not(.ground-label) { color: var(--ink-muted); line-height: 1.8; }
+	.ground-label { font: 0.68rem var(--font-mono); letter-spacing: 0.12em; color: var(--ink-muted); margin-bottom: 1rem; }
+	.ground-intro a { display: inline-block; margin-top: 1rem; font: 0.78rem var(--font-mono); border-bottom: 1px solid var(--signal-ring); padding-bottom: 0.15rem; }
 
 	/* Currently */
 	.currently ul {
 		list-style: none;
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 0.65rem;
 		margin-bottom: 1.25rem;
 	}
 
 	.currently li {
-		font-size: 0.9rem;
+		font-size: 0.88rem;
 		display: flex;
 		gap: 0.75rem;
+		padding-bottom: 0.55rem;
+		border-bottom: 1px solid var(--rule-hairline);
+	}
+
+	.currently li:last-child {
+		border-bottom: none;
+		padding-bottom: 0;
 	}
 
 	.key {
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		color: var(--accent);
-		min-width: 70px;
+		font-size: 0.75rem;
+		color: var(--accent-data);
+		min-width: 78px;
 		padding-top: 0.1em;
 	}
 
-	.val { color: var(--text-muted); }
+	.val { color: var(--ink-primary); }
 
 	.now-link {
 		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--accent-dim);
+		font-size: 0.78rem;
+		color: var(--accent-signal);
 		transition: color var(--t);
 	}
-	.now-link:hover { color: var(--accent); }
+	.now-link:hover { color: var(--ink-primary); }
 
 	/* Section header */
 	.section-label {
 		font-family: var(--font-mono);
-		font-size: 0.8rem;
+		font-size: 0.78rem;
 		font-weight: 500;
-		color: var(--text-muted);
+		color: var(--ink-muted);
 		text-transform: lowercase;
 		display: flex;
 		align-items: center;
@@ -169,7 +203,7 @@
 		width: 6px;
 		height: 6px;
 		border-radius: 0;
-		background: var(--accent);
+		background: var(--accent-data);
 		flex-shrink: 0;
 	}
 
@@ -178,6 +212,8 @@
 		align-items: center;
 		justify-content: space-between;
 		margin-bottom: 1.5rem;
+		padding-bottom: 0.65rem;
+		border-bottom: 1px solid var(--rule-hairline);
 		gap: 0.75rem;
 		flex-wrap: wrap;
 	}
@@ -240,7 +276,7 @@
 
 	/* Currently section spacing */
 	.currently .section-label {
-		margin-bottom: 1.25rem;
+		margin-bottom: 0;
 	}
 
 	.recent-posts .section-label,

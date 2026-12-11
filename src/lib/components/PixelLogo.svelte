@@ -17,12 +17,12 @@
 			{/each}
 		</g>
 	{/each}
-	<rect class="logo-dot" x="180" y="60" width="10" height="10" fill="var(--warm)" />
+	<rect class="logo-dot" x="180" y="60" width="10" height="10" fill="var(--accent-data)" />
 </svg>
 
 <style>
 	svg { display: block; width: 100%; overflow: visible; }
-	.logo-pixel { fill: var(--leaf, var(--accent)); }
+	.logo-pixel { fill: var(--accent-signal); }
 	.animated .logo-pixel { animation: phosphor 6s steps(1) infinite; animation-delay: var(--delay); animation-play-state: var(--logo-play-state, running); }
 	/* Shared by the navigation mark and the large artwork, including keyboard focus. */
 	:global(a:focus-visible) .logo-letter { animation: pixel-hop 1.4s steps(6, end) infinite; animation-delay: var(--letter-delay); animation-play-state: var(--logo-play-state, running); }
@@ -34,9 +34,9 @@
 	@keyframes pixel-hop { 0%, 65%, 100% { transform: translateY(0); } 25% { transform: translateY(-8px); } 45% { transform: translateY(2px); } }
 	@keyframes dot-hop { 0%, 65%, 100% { transform: translateY(0); } 35% { transform: translateY(-10px); } 50% { transform: translateY(2px); } }
 	@keyframes phosphor {
-		0%, 88%, 100% { fill: var(--leaf, var(--accent)); }
-		90%, 94% { fill: var(--sand, var(--warm)); }
-		96% { fill: var(--cream, var(--text)); }
+		0%, 86%, 100% { fill: var(--accent-signal); }
+		88%, 92% { fill: var(--accent-amber); }
+		94%, 97% { fill: var(--accent-violet); }
 	}
 	@media (prefers-reduced-motion: reduce) { svg .logo-pixel, svg .logo-letter, svg .logo-dot { animation: none !important; } }
 </style>

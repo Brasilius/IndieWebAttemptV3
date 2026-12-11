@@ -346,9 +346,7 @@
 	}
 
 	.result-card:hover {
-		border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-		transform: translateY(-2px);
-		box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--accent-ring);
+		border-color: var(--accent-signal);
 	}
 
 	.result-meta {
