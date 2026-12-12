@@ -123,8 +123,8 @@
 						<g class="star-drift" style={`--drift-x: ${8 + depth * 6}px; --drift-y: ${-4 - depth * 5}px; --duration: ${38 - depth * 7}s; --delay: ${-depth * 9}s`}>
 							{#each layer as star}
 								<g class="star" style={`--delay: ${star.delay}s; --duration: ${star.duration}s`}>
-									<rect x={star.x} y={star.y} width={star.size} height={star.size} fill={depth === 0 ? 'var(--leaf)' : 'var(--sand)'} />
-									{#if star.size === 3}<path d={`M${star.x - 3} ${star.y + 1}h9M${star.x + 1} ${star.y - 3}v9`} stroke="var(--sand)" />{/if}
+									<rect x={star.x} y={star.y} width={star.size} height={star.size} fill={depth === 0 ? 'var(--data)' : 'var(--sand)'} />
+									{#if star.size === 3}<path d={`M${star.x - 3} ${star.y + 1}h9M${star.x + 1} ${star.y - 3}v9`} stroke="var(--data)" />{/if}
 								</g>
 							{/each}
 						</g>
@@ -160,11 +160,11 @@
 					<path d="M0 582h140v-8h90v8h160v-8h240v-8h140v8h230v76H0Z" fill="var(--ground)" />
 					<path d="M0 598h130v4H0zM188 625h170v4H188zM836 594h110v4H836zM430 605h80v4h-80z" fill="var(--terrain-detail)" />
 					<!-- A wind sock, scrub, and a very small field station. -->
-					<path d="M85 578v-56h4v56zM89 522h16v4h16v4h-16v4H89z" fill="var(--sand)" />
+					<path d="M85 578v-56h4v56zM89 522h16v4h16v4h-16v4H89z" fill="var(--rocket-body)" />
 					<path d="M89 526h8v4h-8zM105 526h8v4h-8z" fill="var(--rust)" />
-					<path d="M238 581v-26h5v12h8v-18h5v23h-13v9zM913 577v-25h5v8h9v-15h5v21h-14v11z" fill="var(--leaf-dark)" />
+					<path d="M238 581v-26h5v12h8v-18h5v23h-13v9zM913 577v-25h5v8h9v-15h5v21h-14v11z" fill="var(--scrub)" />
 					<path d="M351 575v-29h9v-9h43v9h9v29z" fill="var(--terrain-detail)" />
-					<path d="M361 549h14v10h-14zM386 549h15v10h-15z" fill="var(--leaf)" />
+					<path d="M361 549h14v10h-14zM386 549h15v10h-15z" fill="var(--data)" />
 
 				</g>
 
@@ -189,8 +189,8 @@
 					<!-- Open steel launch gantry. -->
 					<path d="M599 564V363h5v201M637 564V363h5v201M599 363h43v5h-43M599 400h43M599 440h43M599 480h43M599 520h43M604 368l33 32-33 40 33 40-33 40 33 39" fill="none" stroke="var(--gantry)" stroke-width="4" />
 					<path d="M639 410h47v5h-47zM639 482h47v5h-47z" fill="var(--gantry)" />
-					<rect class="beacon" x="616" y="354" width="8" height="6" fill="var(--sand)" />
-					<path d="M580 564h172v10H580zM592 574h148v8H592z" fill="var(--sand)" />
+					<rect class="beacon" x="616" y="354" width="8" height="6" fill="var(--leaf)" />
+					<path d="M580 564h172v10H580zM592 574h148v8H592z" fill="var(--pad)" />
 					{#each Array.from({ length: 12 }) as _, i}<rect x={592 + i * 12} y="574" width="6" height="8" fill="var(--ground)" />{/each}
 					<g style={`opacity: ${clamp(flight * 15)}`}>
 						{#each smoke as puff, i}
@@ -222,21 +222,21 @@
 						<g class="exhaust" style={`opacity: ${clamp(flight * 20)}`}>
 							<path d="M686 550h24v20h-4v24h-4v24h-8v-16h-4v-28h-4z" fill="var(--rust)" />
 							<path d="M690 550h16v22h-4v20h-8v-20h-4z" fill="var(--sand)" />
-							<path d="M694 550h8v22h-8z" fill="var(--cream)" />
+							<path d="M694 550h8v22h-8z" fill="var(--exhaust-core)" />
 						</g>
 						<path d="M694 390h8v8h4v12h4v16h-24v-16h4v-12h4z" fill="var(--leaf)" />
 						<path d="M702 398h4v12h4v16h-8z" fill="var(--leaf-dark)" />
-						<path d="M686 426h24v104h-24z" fill="var(--cream)" />
-						<path d="M702 426h8v104h-8z" fill="var(--sand)" />
-						<path d="M686 433h24v8h-24zM686 495h24v8h-24z" fill="var(--leaf-dark)" />
-						<path d="M691 451h14v18h-14z" fill="var(--leaf-dark)" />
+						<path d="M686 426h24v104h-24z" fill="var(--rocket-body)" />
+						<path d="M702 426h8v104h-8z" fill="var(--rocket-shade)" />
+						<path d="M686 433h24v8h-24zM686 495h24v8h-24z" fill="var(--rocket-band)" />
+						<path d="M691 451h14v18h-14z" fill="var(--rocket-band)" />
 						<path d="M694 454h8v10h-8z" fill="var(--sky)" />
-						<path d="M694 454h4v4h-4z" fill="var(--leaf)" />
+						<path d="M694 454h4v4h-4z" fill="var(--data)" />
 						<path d="M682 510h4v28h-4v8h-12v-16h4v-12h8zM710 510h4v8h8v12h4v16h-12v-8h-4z" fill="var(--leaf)" />
 						<path d="M714 526h4v16h8v4h-12zM682 518h4v20h-4z" fill="var(--leaf-dark)" />
-						<path d="M686 530h24v12h-24z" fill="var(--leaf-dark)" />
-						<path d="M690 542h16v8h4v4h-24v-4h4z" fill="var(--sand)" />
-						<path d="M694 481h8v3h-8zM696 478h4v9h-4z" fill="var(--rust)" />
+						<path d="M686 530h24v12h-24z" fill="var(--rocket-band)" />
+						<path d="M690 542h16v8h4v4h-24v-4h4z" fill="var(--gantry)" />
+						<path d="M694 481h8v3h-8zM696 478h4v9h-4z" fill="var(--leaf)" />
 					</g>
 					</g>
 					</g>
@@ -268,9 +268,50 @@
 </section>
 
 <style>
-	.journey { --sky: #11140f; --leaf: #9dc87a; --leaf-dark: #587346; --sand: #c8a96e; --cream: #e2d9c8; --rust: #b9784c; --traveler-shell: #e7e9e7; --traveler-highlight: #ffffff; --traveler-shade: #b9c3c7; --traveler-seam: #879799; --traveler-core: #3a494d; --light: #a6e5ed; --cloud: #343d2e; --smoke: #68715a; --mountain-far: #252e21; --mountain-lit: #343d2b; --mountain-near: #3b4931; --ground: #1b2419; --terrain-detail: #46533a; --gantry: #637153; position: relative; margin-top: -3rem; }
+	.journey {
+		--sky: var(--bg-paper);
+		--leaf: var(--accent-signal);
+		--leaf-dark: light-dark(#9E3420, #A83B28);
+		--data: var(--accent-data);
+		--sand: light-dark(#C48A3A, #E2AC54);
+		--cream: var(--ink-primary);
+		--rust: var(--accent-signal);
+		--exhaust-core: #FFF8E7;
+		--rocket-body: light-dark(#FAF8F2, #E6E4DD);
+		--rocket-shade: light-dark(#D6D0C2, #B4B2AA);
+		--rocket-band: light-dark(#2C3138, #2B323C);
+		--traveler-shell: light-dark(#FAF8F2, #E6E4DD);
+		--traveler-highlight: #FFFFFF;
+		--traveler-shade: light-dark(#C4BEB0, #9CA6B0);
+		--traveler-seam: light-dark(#7C828A, #66707C);
+		--traveler-core: light-dark(#22343B, #22343B);
+		--light: light-dark(#246A73, #4EA89B);
+		--cloud: light-dark(#E2DDD0, #232830);
+		--smoke: light-dark(#C4BEB0, #68717D);
+		--mountain-far: light-dark(#DFD9CA, #1A1F26);
+		--mountain-lit: light-dark(#EAE5D9, #242B34);
+		--mountain-near: light-dark(#CFC8B7, #21272F);
+		--ground: light-dark(#D7D1C1, #161A1F);
+		--terrain-detail: light-dark(#A8A190, #343C46);
+		--scrub: light-dark(#6A7D78, #2B4745);
+		--gantry: light-dark(#6B727A, #5B6572);
+		--pad: light-dark(#B5AFA0, #464E59);
+		position: relative;
+		margin-top: -3rem;
+	}
 	.journey.ready:not(.reduced) { height: 300svh; }
-	.stage { position: sticky; top: calc(var(--nav-height) + env(safe-area-inset-top)); height: calc(100dvh - var(--nav-height) - env(safe-area-inset-top)); min-height: 620px; overflow: hidden; background: var(--sky); --inset: clamp(1rem, 5vw, 7rem); --panel: #11180f; --copy: #d5dccb; --panel-border: #536247; }
+	.stage {
+		position: sticky;
+		top: calc(var(--nav-height) + env(safe-area-inset-top));
+		height: calc(100dvh - var(--nav-height) - env(safe-area-inset-top));
+		min-height: 620px;
+		overflow: hidden;
+		background: var(--sky);
+		--inset: clamp(1rem, 5vw, 7rem);
+		--panel: light-dark(rgba(234, 229, 217, 0.92), rgba(27, 31, 36, 0.90));
+		--copy: var(--ink-muted);
+		--panel-border: var(--rule-hairline);
+	}
 	.scene-art { position: absolute; inset: 0; pointer-events: none; }
 	/* Terrain fills the screen; the vehicle uses a separate, aspect-preserving viewport.
 	   Its scale is the smaller fraction of the available width and height. */
@@ -284,10 +325,10 @@
 	.scene-content { position: relative; width: 100%; height: 100%; }
 	.scene-topline, .scene-bottomline { position: absolute; left: var(--inset); right: var(--inset); display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--copy); font: 0.75rem/1.5 var(--font-mono); }
 	.scene-topline { top: 1rem; letter-spacing: 0.04em; }
-	.scene-topline > span { background: var(--panel); padding: 0.4rem 0.6rem; }
+	.scene-topline > span { background: var(--panel); border: 1px solid var(--panel-border); padding: 0.4rem 0.65rem; }
 	.scene-bottomline { bottom: 1rem; background: var(--panel); border: 1px solid var(--panel-border); padding: 0.25rem 1rem; }
-	.intro { position: absolute; top: 12%; left: var(--inset); width: min(48%, 650px); padding: clamp(1rem, 2vw, 2rem); background: var(--panel); border-left: 2px solid var(--leaf); }
-	.greeting { color: var(--sand); font: 0.85rem/1.5 var(--font-mono); margin-bottom: 1rem; }
+	.intro { position: absolute; top: 12%; left: var(--inset); width: min(48%, 650px); padding: clamp(1rem, 2vw, 2rem); background: var(--panel); border: 1px solid var(--panel-border); border-left: 3px solid var(--leaf); }
+	.greeting { color: var(--data); font: 0.85rem/1.5 var(--font-mono); margin-bottom: 1rem; }
 	.pixel-logo { display: block; width: clamp(210px, 26vw, 350px); max-width: 100%; margin-bottom: 1.25rem; }
 	h1 { font-size: clamp(1.5rem, 2.7vw, 2.6rem); letter-spacing: -0.05em; color: var(--cream); margin-bottom: 1rem; }
 	h1 span { color: var(--leaf); }
@@ -324,8 +365,6 @@
 	@keyframes fragments { from { transform: translateY(0); } to { transform: translateY(3px); } }
 	@keyframes burn { from { transform: scaleY(0.78); } to { transform: scaleY(1.15); } }
 	@keyframes vent { from { transform: translate(0, 0); opacity: 0.8; } to { transform: translate(var(--drift), -12px); opacity: 0.2; } }
-	:global([data-theme='light']) .journey { --sky: #e9e7d6; --leaf: #527b39; --leaf-dark: #496538; --sand: #876536; --cream: #2a3824; --traveler-shell: #e7e9e7; --traveler-highlight: #ffffff; --traveler-shade: #b9c3c7; --traveler-seam: #879799; --traveler-core: #3a494d; --light: #a6e5ed; --cloud: #ccd0b6; --smoke: #a3af91; --mountain-far: #c5c9ac; --mountain-lit: #d6d4b7; --mountain-near: #a5b38b; --ground: #c1c7a6; --terrain-detail: #8c9d75; --gantry: #7d896b; }
-	:global([data-theme='light']) .stage { --panel: #f1f1e3; --copy: #38452f; --panel-border: #829371; }
 	@media (max-width: 850px) {
 		.stage { --inset: 1rem; min-height: 660px; }
 		.scene-topline { font-size: 0.6875rem; }

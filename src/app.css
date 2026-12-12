@@ -1,8 +1,8 @@
-/* ============================================
-   GROUND — a matcha-toned IndieWeb stylesheet
-   ============================================ */
+/* ============================================================
+   FLIGHT MANUAL & TELEMETRY — Archival Editorial Stylesheet
+   ============================================================ */
 
-/* === Minecraft-style typeface (bundled under the SIL Open Font License) === */
+/* === Display & UI typeface: Monocraft (SIL Open Font License) === */
 @font-face {
 	font-family: 'Monocraft';
 	src: url('/fonts/Monocraft.ttf') format('truetype');
@@ -11,38 +11,110 @@
 	font-display: swap;
 }
 
-/* === Tokens === */
+/* === Reading typeface: Libron (SIL Open Font License) === */
+@font-face {
+	font-family: 'Libron';
+	src: url('/fonts/Libron-Regular.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Libron';
+	src: url('/fonts/Libron-Italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Libron';
+	src: url('/fonts/Libron-Bold.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Libron';
+	src: url('/fonts/Libron-BoldItalic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+}
+
+/* === Color Scheme & Flight Manual Tokens === */
+html {
+	color-scheme: light dark;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+html[data-theme="light"],
+html[data-theme="day"] {
+	color-scheme: light;
+}
+
+html[data-theme="dark"],
+html[data-theme="night"] {
+	color-scheme: dark;
+}
+
 :root {
-	/* Backgrounds */
-	--bg:        #0C0B09;
-	--surface:   #171613;
-	--surface-2: #201F1A;
-	--border:    #2E2C24;
+	/* Default Day (Solar Amber) & Night (Deep Space) — automatic via light-dark() */
+	--bg-paper:      light-dark(#F5E9D3, #0D0B18);
+	--bg-surface:    light-dark(#EBD8B7, #161327);
+	--bg-surface-2:  light-dark(#DFC79E, #201B36);
+	--ink-primary:   light-dark(#221810, #EFEAF6);
+	--ink-muted:     light-dark(#634B35, #9E96B8);
+	--ink-faint:     light-dark(#8F755A, #5E5678);
 
-	/* Text */
-	--text:       #E2D9C8;
-	--text-muted: #AAA391;
-	--text-faint: #413D35;
+	/* Signal: EVA Crimson / Solar Orange | Data: Orbital Cyan | Nebula: Electric Violet | Solar: Golden Amber */
+	--accent-signal: light-dark(#C83E1D, #F25C3B);
+	--accent-data:   light-dark(#176878, #5CE1E6);
+	--accent-violet: light-dark(#6D35B8, #B469FF);
+	--accent-amber:  light-dark(#A86208, #F6B24C);
 
-	/* Accent — lighter matcha green */
-	--accent:      #9DC87A;
-	--accent-dim:  #6FA84E;
-	--accent-glow: rgba(157, 200, 122, 0.12);
-	--accent-ring: rgba(157, 200, 122, 0.25);
+	--rule-hairline: light-dark(rgba(34, 24, 16, 0.16), rgba(239, 234, 246, 0.14));
+	--rule-strong:   light-dark(rgba(34, 24, 16, 0.30), rgba(239, 234, 246, 0.26));
 
-	/* Warm earthy secondary */
-	--warm:      #C8A96E;
-	--warm-glow: rgba(200, 169, 110, 0.10);
+	/* Signal, Data & Violet Tints */
+	--signal-dim:    light-dark(#A12E12, #D14325);
+	--signal-glow:   light-dark(rgba(200, 62, 29, 0.12), rgba(242, 92, 59, 0.15));
+	--signal-ring:   light-dark(rgba(200, 62, 29, 0.30), rgba(242, 92, 59, 0.36));
+	--data-glow:     light-dark(rgba(23, 104, 120, 0.12), rgba(92, 225, 230, 0.14));
+	--data-ring:     light-dark(rgba(23, 104, 120, 0.30), rgba(92, 225, 230, 0.34));
+	--violet-glow:   light-dark(rgba(109, 53, 184, 0.10), rgba(180, 105, 255, 0.16));
+	--violet-ring:   light-dark(rgba(109, 53, 184, 0.28), rgba(180, 105, 255, 0.36));
+
+	/* Semantic aliases for existing components */
+	--bg:          var(--bg-paper);
+	--surface:     var(--bg-surface);
+	--surface-2:   var(--bg-surface-2);
+	--border:      var(--rule-hairline);
+	--text:        var(--ink-primary);
+	--text-muted:  var(--ink-muted);
+	--text-faint:  var(--ink-faint);
+	--accent:      var(--accent-signal);
+	--accent-dim:  var(--signal-dim);
+	--accent-glow: var(--signal-glow);
+	--accent-ring: var(--signal-ring);
+	--warm:        var(--accent-data);
+	--warm-glow:   var(--data-glow);
 
 	/* Typography */
-	--font-sans: var(--font-mono);
-	--font-mono: 'Monocraft', ui-monospace, Menlo, Consolas, monospace;
+	--font-display: 'Monocraft', ui-monospace, Menlo, Consolas, monospace;
+	--font-mono:    'Monocraft', ui-monospace, Menlo, Consolas, monospace;
+	--font-sans:    var(--font-display);
+	--font-reading: 'Libron', Georgia, 'Times New Roman', serif;
+	--font-code:    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
 	/* Geometry */
 	--radius:     0px;
 	--radius-lg:  0px;
 	--radius-xl:  0px;
-	--max-width:  720px;
+	--max-width:  760px;
 	--nav-height: 60px;
 
 	/* Motion */
@@ -50,41 +122,159 @@
 	--t:    150ms;
 }
 
-/* === Light mode === */
-[data-theme="light"] {
-	--bg:        #F5F2EC;
-	--surface:   #EDE9E0;
-	--surface-2: #E4DFD4;
-	--border:    #CEC8B8;
+/* === Additional Color Schemes === */
 
-	--text:       #1C1A16;
-	--text-muted: #635B4E;
-	--text-faint: #B0A898;
-
-	--accent:      #4E8A2C;
-	--accent-dim:  #3A6B1E;
-	--accent-glow: rgba(78, 138, 44, 0.10);
-	--accent-ring: rgba(78, 138, 44, 0.22);
-
-	--warm:      #A07840;
-	--warm-glow: rgba(160, 120, 64, 0.10);
-
+/* Solar Flare — deeper golden amber & solar orange daylight palette */
+html[data-theme="solar"] {
 	color-scheme: light;
+	--bg-paper:      #F2DEC0;
+	--bg-surface:    #E6CA9E;
+	--bg-surface-2:  #D8B682;
+	--ink-primary:   #1F130B;
+	--ink-muted:     #5E3E26;
+	--ink-faint:     #8A6547;
+	--accent-signal: #C23514;
+	--accent-data:   #1B5E73;
+	--accent-violet: #7A2E8C;
+	--accent-amber:  #9A5404;
+	--rule-hairline: rgba(31, 19, 11, 0.18);
+	--rule-strong:   rgba(31, 19, 11, 0.32);
+	--signal-dim:    #99260B;
+	--signal-glow:   rgba(194, 53, 20, 0.13);
+	--signal-ring:   rgba(194, 53, 20, 0.32);
+	--data-glow:     rgba(27, 94, 115, 0.12);
+	--data-ring:     rgba(27, 94, 115, 0.30);
+	--violet-glow:   rgba(122, 46, 140, 0.12);
+	--violet-ring:   rgba(122, 46, 140, 0.30);
+}
+
+/* Archival Flight Manual — 1960s NASA warm vellum & blueprint teal */
+html[data-theme="manual"] {
+	color-scheme: light;
+	--bg-paper:      #F4F1EA;
+	--bg-surface:    #EAE5D9;
+	--bg-surface-2:  #DFD8C8;
+	--ink-primary:   #181A1D;
+	--ink-muted:     #5C6168;
+	--ink-faint:     #8C9096;
+	--accent-signal: #D94E34;
+	--accent-data:   #246A73;
+	--accent-violet: #5D4A8A;
+	--accent-amber:  #B07322;
+	--rule-hairline: rgba(24, 26, 29, 0.14);
+	--rule-strong:   rgba(24, 26, 29, 0.28);
+	--signal-dim:    #B53C26;
+	--signal-glow:   rgba(217, 78, 52, 0.10);
+	--signal-ring:   rgba(217, 78, 52, 0.28);
+	--data-glow:     rgba(36, 106, 115, 0.10);
+	--data-ring:     rgba(36, 106, 115, 0.28);
+	--violet-glow:   rgba(93, 74, 138, 0.10);
+	--violet-ring:   rgba(93, 74, 138, 0.28);
+}
+
+/* Color-Blind Safe: Deuteranopia / Protanopia (Dark) — Blue / Amber-Gold axis (Okabe-Ito) */
+html[data-theme="cb-rg-dark"] {
+	color-scheme: dark;
+	--bg-paper:      #0B111E;
+	--bg-surface:    #141D30;
+	--bg-surface-2:  #1E2B45;
+	--ink-primary:   #F1F5FA;
+	--ink-muted:     #9EB0CC;
+	--ink-faint:     #637596;
+	--accent-signal: #F0A830;
+	--accent-data:   #56B4E9;
+	--accent-violet: #A5C8FF;
+	--accent-amber:  #E69F00;
+	--rule-hairline: rgba(241, 245, 250, 0.16);
+	--rule-strong:   rgba(241, 245, 250, 0.30);
+	--signal-dim:    #C98618;
+	--signal-glow:   rgba(240, 168, 48, 0.15);
+	--signal-ring:   rgba(240, 168, 48, 0.38);
+	--data-glow:     rgba(86, 180, 233, 0.15);
+	--data-ring:     rgba(86, 180, 233, 0.36);
+	--violet-glow:   rgba(165, 200, 255, 0.14);
+	--violet-ring:   rgba(165, 200, 255, 0.34);
+}
+
+/* Color-Blind Safe: Deuteranopia / Protanopia (Light) — Cobalt Blue / Vermilion-Amber axis */
+html[data-theme="cb-rg-light"] {
+	color-scheme: light;
+	--bg-paper:      #F3ECE0;
+	--bg-surface:    #E6DCC9;
+	--bg-surface-2:  #D7C9B0;
+	--ink-primary:   #131B2E;
+	--ink-muted:     #495570;
+	--ink-faint:     #76829B;
+	--accent-signal: #005AB5;
+	--accent-data:   #D55E00;
+	--accent-violet: #2B7BBA;
+	--accent-amber:  #B85200;
+	--rule-hairline: rgba(19, 27, 46, 0.16);
+	--rule-strong:   rgba(19, 27, 46, 0.30);
+	--signal-dim:    #004285;
+	--signal-glow:   rgba(0, 90, 181, 0.11);
+	--signal-ring:   rgba(0, 90, 181, 0.30);
+	--data-glow:     rgba(213, 94, 0, 0.11);
+	--data-ring:     rgba(213, 94, 0, 0.30);
+	--violet-glow:   rgba(43, 123, 186, 0.11);
+	--violet-ring:   rgba(43, 123, 186, 0.30);
+}
+
+/* Color-Blind Safe: Tritanopia (Dark) — Crimson-Magenta / Teal-Cyan axis */
+html[data-theme="cb-by-dark"] {
+	color-scheme: dark;
+	--bg-paper:      #0F1216;
+	--bg-surface:    #1A1F26;
+	--bg-surface-2:  #252C36;
+	--ink-primary:   #F2F4F7;
+	--ink-muted:     #A3AEBD;
+	--ink-faint:     #697585;
+	--accent-signal: #FF4D79;
+	--accent-data:   #2EC4B6;
+	--accent-violet: #FF8FA8;
+	--accent-amber:  #72E0D6;
+	--rule-hairline: rgba(242, 244, 247, 0.16);
+	--rule-strong:   rgba(242, 244, 247, 0.30);
+	--signal-dim:    #D9325C;
+	--signal-glow:   rgba(255, 77, 121, 0.15);
+	--signal-ring:   rgba(255, 77, 121, 0.36);
+	--data-glow:     rgba(46, 196, 182, 0.15);
+	--data-ring:     rgba(46, 196, 182, 0.36);
+	--violet-glow:   rgba(255, 143, 168, 0.14);
+	--violet-ring:   rgba(255, 143, 168, 0.34);
+}
+
+/* High Contrast — Maximum legibility */
+html[data-theme="high-contrast"] {
+	color-scheme: dark;
+	--bg-paper:      #000000;
+	--bg-surface:    #121212;
+	--bg-surface-2:  #1F1F1F;
+	--ink-primary:   #FFFFFF;
+	--ink-muted:     #D4D4D4;
+	--ink-faint:     #9E9E9E;
+	--accent-signal: #FFD43B;
+	--accent-data:   #4DD0E1;
+	--accent-violet: #FF80AB;
+	--accent-amber:  #FFE066;
+	--rule-hairline: rgba(255, 255, 255, 0.32);
+	--rule-strong:   rgba(255, 255, 255, 0.58);
+	--signal-dim:    #E6B800;
+	--signal-glow:   rgba(255, 212, 59, 0.18);
+	--signal-ring:   rgba(255, 212, 59, 0.55);
+	--data-glow:     rgba(77, 208, 225, 0.18);
+	--data-ring:     rgba(77, 208, 225, 0.55);
+	--violet-glow:   rgba(255, 128, 171, 0.18);
+	--violet-ring:   rgba(255, 128, 171, 0.55);
 }
 
 /* === Reset === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-	color-scheme: dark;
-	scroll-behavior: smooth;
-	-webkit-text-size-adjust: 100%;
-}
-
 body {
-	background: var(--bg);
-	color: var(--text);
-	font-family: var(--font-sans);
+	background: var(--bg-paper);
+	color: var(--ink-primary);
+	font-family: var(--font-display);
 	font-size: 1rem;
 	line-height: 1.75;
 	-webkit-font-smoothing: antialiased;
@@ -101,39 +291,41 @@ button, input, select, textarea { font: inherit; }
 
 /* === Links === */
 a {
-	color: var(--accent);
+	color: var(--accent-signal);
 	text-decoration: none;
 	transition: color var(--t);
 }
-a:hover { color: var(--text); }
+a:hover { color: var(--ink-primary); }
 
-/* === Headings === */
+/* === Headings (Always Monocraft display) === */
 h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-display);
 	font-weight: 600;
 	line-height: 1.3;
-	color: var(--text);
+	color: var(--ink-primary);
 	letter-spacing: -0.02em;
 }
 
 /* === Code === */
 code {
-	font-family: var(--font-mono);
+	font-family: var(--font-code);
 	font-size: 0.875em;
-	background: var(--surface-2);
-	color: var(--accent);
+	background: var(--bg-surface);
+	color: var(--accent-data);
 	padding: 0.15em 0.4em;
 	border-radius: 0;
-	border: 1px solid var(--border);
+	border: 1px solid var(--rule-hairline);
 }
 
 pre {
-	font-family: var(--font-mono);
+	font-family: var(--font-code);
 	font-size: 0.875rem;
 	line-height: 1.65;
-	background: var(--surface);
-	border: 1px solid var(--border);
+	background: var(--bg-surface);
+	border: 1px solid var(--rule-hairline);
+	border-left: 3px solid var(--accent-data);
 	border-radius: var(--radius-lg);
-	padding: 1.5rem;
+	padding: 1.35rem 1.5rem;
 	overflow-x: auto;
 	tab-size: 2;
 }
@@ -142,37 +334,59 @@ pre code {
 	background: none;
 	border: none;
 	padding: 0;
-	color: var(--text);
+	color: var(--ink-primary);
 	font-size: inherit;
 }
 
-/* === Prose === */
+/* === Prose & Editorial Elements === */
 blockquote {
-	border-left: 3px solid var(--accent);
-	padding: 0.25rem 0 0.25rem 1.25rem;
-	color: var(--text-muted);
+	background: var(--bg-surface);
+	border: 1px solid var(--rule-hairline);
+	border-left: 3px solid var(--accent-signal);
+	padding: 0.9rem 1.25rem;
+	color: var(--ink-muted);
 	font-style: italic;
 }
 
 hr {
+	position: relative;
 	border: none;
-	border-top: 1px solid var(--border);
+	border-top: 1px solid var(--rule-hairline);
 	margin: 2.5rem 0;
+}
+
+hr::before {
+	content: '';
+	position: absolute;
+	top: -3px;
+	left: 0;
+	width: 5px;
+	height: 5px;
+	background: var(--accent-signal);
+	box-shadow: 9px 0 0 var(--accent-data), 18px 0 0 var(--rule-strong);
 }
 
 table {
 	width: 100%;
 	border-collapse: collapse;
-	font-size: 0.9rem;
+	font-size: 0.95rem;
 }
 
 th, td {
 	text-align: left;
-	padding: 0.6rem 1rem;
-	border-bottom: 1px solid var(--border);
+	padding: 0.65rem 1rem;
+	border-bottom: 1px solid var(--rule-hairline);
 }
 
-th { color: var(--text-muted); font-weight: 500; font-size: 0.8rem; }
+th {
+	font-family: var(--font-mono);
+	color: var(--ink-muted);
+	font-weight: 500;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	background: var(--bg-surface);
+}
 
 /* === Layout === */
 .container {
@@ -187,42 +401,100 @@ main {
 	padding-block: 3rem 5rem;
 }
 
-/* === Prose article styles === */
-.prose h2 { margin-top: 2.5rem; margin-bottom: 0.75rem; font-size: 1.5rem; }
-.prose h3 { margin-top: 2rem; margin-bottom: 0.6rem; font-size: 1.2rem; }
-.prose p  { margin-bottom: 1.25rem; }
-.prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
-.prose li { margin-bottom: 0.35rem; }
-.prose a  { text-decoration: underline; text-underline-offset: 3px; }
-.prose pre  { margin-block: 1.5rem; }
-.prose blockquote { margin-block: 1.5rem; }
-.prose img { border-radius: var(--radius-lg); margin-block: 1.5rem; border: 1px solid var(--border); }
+/* === Reading Prose (Libron) === */
+.prose {
+	font-family: var(--font-reading);
+	font-size: clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem);
+	line-height: 1.78;
+	letter-spacing: 0.005em;
+	color: var(--ink-primary);
+	font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.prose h2 {
+	font-family: var(--font-display);
+	margin-top: 2.75rem;
+	margin-bottom: 0.85rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid var(--rule-hairline);
+	font-size: 1.4rem;
+}
+
+.prose h3 {
+	font-family: var(--font-display);
+	margin-top: 2.1rem;
+	margin-bottom: 0.6rem;
+	font-size: 1.125rem;
+}
+
+.prose h4 {
+	font-family: var(--font-display);
+	margin-top: 1.75rem;
+	margin-bottom: 0.5rem;
+	font-size: 0.95rem;
+	color: var(--accent-data);
+}
+
+.prose p { margin-bottom: 1.35rem; }
+.prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.35rem; }
+.prose li { margin-bottom: 0.45rem; }
+.prose li::marker { color: var(--accent-signal); }
+.prose strong { font-weight: 700; color: var(--ink-primary); }
+.prose a {
+	color: var(--accent-signal);
+	text-decoration: underline;
+	text-decoration-color: var(--signal-ring);
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+	transition: color var(--t), text-decoration-color var(--t);
+}
+.prose a:hover {
+	color: var(--ink-primary);
+	text-decoration-color: var(--accent-signal);
+}
+.prose pre { margin-block: 1.75rem; }
+.prose blockquote { margin-block: 1.75rem; }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose img {
+	border-radius: var(--radius-lg);
+	margin-block: 1.75rem;
+	border: 1px solid var(--rule-hairline);
+}
+.prose figure { margin-block: 1.75rem; }
+.prose figcaption {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	color: var(--ink-muted);
+	margin-top: 0.5rem;
+	letter-spacing: 0.03em;
+}
 
 /* === Tag chip === */
 .tag {
 	display: inline-block;
 	font-family: var(--font-mono);
-	font-size: 0.7rem;
-	background: var(--accent-glow);
-	color: var(--accent);
-	padding: 0.15rem 0.55rem;
+	font-size: 0.68rem;
+	background: var(--signal-glow);
+	color: var(--accent-signal);
+	padding: 0.15rem 0.5rem;
 	border-radius: 0;
-	border: 1px solid var(--accent-ring);
+	border: 1px solid var(--signal-ring);
 	white-space: nowrap;
+	letter-spacing: 0.03em;
 }
 
 /* === Scrollbar === */
 ::-webkit-scrollbar       { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 0; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+::-webkit-scrollbar-track { background: var(--bg-paper); }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
 
 /* === Selection === */
-::selection { background: var(--accent-glow); color: var(--accent); }
+::selection { background: var(--signal-glow); color: var(--accent-signal); }
 
 /* === Focus === */
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--accent-signal);
 	outline-offset: 3px;
 	border-radius: 0;
 }
@@ -242,32 +514,57 @@ main {
 	html { scroll-behavior: auto; }
 }
 
-/* Shared pixel frames keep cards and their keyboard focus consistent across pages. */
+/* === Archival Index Card (Flight Manual frame) === */
 .pixel-card {
 	position: relative;
 	height: 100%;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	box-shadow: 4px 4px 0 var(--border);
-	transition: border-color 120ms steps(2), box-shadow 120ms steps(2);
+	background: var(--bg-surface);
+	border: 1px solid var(--rule-hairline);
+	transition: border-color var(--t) var(--ease), transform var(--t) var(--ease);
 }
-.pixel-card:is(:hover, :focus-within) { border-color: var(--accent); box-shadow: 4px 4px 0 var(--accent-dim); }
+
+.pixel-card:is(:hover, :focus-within) {
+	border-color: var(--accent-signal);
+}
+
 .pixel-card a:focus-visible { outline-offset: 5px; }
+
 .card-label {
 	display: flex;
 	align-items: center;
 	gap: 0.65rem;
-	padding: 0.65rem 1rem;
-	border-bottom: 1px solid var(--border);
-	color: var(--warm);
-	background: var(--surface-2);
-	font: 0.6875rem/1.5 var(--font-mono);
+	padding: 0.55rem 1rem;
+	border-bottom: 1px solid var(--rule-hairline);
+	color: var(--accent-data);
+	background: var(--bg-paper);
+	font: 0.65rem/1.5 var(--font-mono);
 	letter-spacing: 0.1em;
 }
-.card-label > span:last-child { margin-left: auto; color: var(--accent); }
-.pixel-mark { width: 6px; height: 6px; background: var(--accent); box-shadow: 3px 3px 0 var(--accent-ring); }
+
+.card-label > span:last-child {
+	margin-left: auto;
+	color: var(--accent-signal);
+}
+
+.pixel-mark {
+	width: 6px;
+	height: 6px;
+	background: var(--accent-data);
+	flex-shrink: 0;
+}
+
 .page-header { position: relative; }
-.page-header::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 32px; height: 4px; background: var(--accent); box-shadow: 8px 0 0 var(--warm); }
-hr { position: relative; }
-hr::before { content: ''; position: absolute; top: -3px; width: 5px; height: 5px; background: var(--accent); box-shadow: 9px 0 0 var(--warm), 18px 0 0 var(--border); }
-@media (prefers-reduced-motion: reduce) { .pixel-card { transition: none; } }
+.page-header::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: -2px;
+	width: 32px;
+	height: 3px;
+	background: var(--accent-signal);
+	box-shadow: 8px 0 0 var(--accent-data);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pixel-card { transition: none; }
+}

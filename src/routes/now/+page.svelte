@@ -85,11 +85,12 @@
 
 	.updated {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--text-faint);
-		border: 1px solid var(--border);
+		font-size: 0.72rem;
+		color: var(--accent-data);
+		border: 1px solid var(--data-ring);
+		background: var(--data-glow);
 		padding: 0.2rem 0.6rem;
-		border-radius: 99px;
+		border-radius: 0;
 		display: inline-block;
 	}
 

@@ -3,8 +3,16 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<meta name="theme-color" content="#0C0B09" />
+		<meta name="theme-color" content="#F5E9D3" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0D0B18" media="(prefers-color-scheme: dark)" />
+		<script>
+			try {
+				const t = localStorage.getItem('theme');
+				if (t && t !== 'auto') document.documentElement.dataset.theme = t;
+			} catch {}
+		</script>
 		<link rel="preload" href="/fonts/Monocraft.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
+		<link rel="preload" href="/fonts/Libron-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
 		<link rel="shortcut icon" href="/favicon.ico" />

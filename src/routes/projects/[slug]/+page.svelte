@@ -24,17 +24,11 @@
 
 	<article>
 		<header class="post-header">
-			<div class="post-meta">
+			<div class="doc-strip">
+				<span class="doc-code">DOC // PROJECT LOG</span>
 				<time datetime={data.metadata.date}>
 					{formatDate(data.metadata.date)}
 				</time>
-				{#if data.metadata.tags?.length}
-					<div class="tags">
-						{#each data.metadata.tags as tag}
-							<span class="tag">{tag}</span>
-						{/each}
-					</div>
-				{/if}
 			</div>
 
 			<h1>{data.metadata.title}</h1>
@@ -43,11 +37,21 @@
 				<p class="description">{data.metadata.description}</p>
 			{/if}
 
-			{#if data.metadata.link}
-				<a href={data.metadata.link} class="project-link" target="_blank" rel="noopener noreferrer">
-					view project →
-				</a>
-			{/if}
+			<div class="header-footer">
+				{#if data.metadata.tags?.length}
+					<div class="tags">
+						{#each data.metadata.tags as tag}
+							<span class="tag">{tag}</span>
+						{/each}
+					</div>
+				{/if}
+
+				{#if data.metadata.link}
+					<a href={data.metadata.link} class="project-link" target="_blank" rel="noopener noreferrer">
+						view project →
+					</a>
+				{/if}
+			</div>
 		</header>
 
 		<div class="prose">
@@ -78,36 +82,46 @@
 	.post-header {
 		margin-bottom: 3rem;
 		padding-bottom: 2rem;
-		border-bottom: 1px solid var(--border);
+		border-bottom: 1px solid var(--rule-hairline);
 	}
 
-	.post-meta {
+	.doc-strip {
 		display: flex;
 		align-items: center;
+		justify-content: space-between;
 		gap: 0.75rem;
-		margin-bottom: 1rem;
+		padding-bottom: 0.75rem;
+		margin-bottom: 1.5rem;
+		border-bottom: 1px solid var(--rule-hairline);
 		flex-wrap: wrap;
+	}
+
+	.doc-code {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.1em;
+		color: var(--accent-data);
 	}
 
 	time {
 		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--text-muted);
+		font-size: 0.76rem;
+		color: var(--ink-muted);
+	}
+
+	.header-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+		margin-top: 1.25rem;
 	}
 
 	.tags {
 		display: flex;
-		gap: 0.3rem;
+		gap: 0.35rem;
 		flex-wrap: wrap;
-	}
-
-	.tag {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		color: var(--accent);
-		background: var(--accent-glow);
-		padding: 0.15rem 0.5rem;
-		border-radius: 999px;
 	}
 
 	h1 {
@@ -118,11 +132,11 @@
 	}
 
 	.description {
-		font-size: 1.1rem;
-		color: var(--text-muted);
-		line-height: 1.6;
-		max-width: 56ch;
-		margin-bottom: 1rem;
+		font-family: var(--font-reading);
+		font-size: 1.2rem;
+		color: var(--ink-muted);
+		line-height: 1.65;
+		max-width: 60ch;
 	}
 
 	.project-link {

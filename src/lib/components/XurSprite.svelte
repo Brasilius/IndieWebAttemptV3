@@ -29,7 +29,7 @@
 			<path fill="#565b61" d="M29 27h1v6h-1zm5 0h1v8h-1z" />
 		</g>
 	</defs>
-	<path fill="#292c32" d="M12 83h39v3H12z" />
+	<path fill="var(--rule-strong)" d="M12 83h39v3H12z" />
 	<g class="frame first">
 		<use href="#xur-body" />
 		<use href="#xur-head" />
