@@ -1,42 +1,37 @@
 # leo's site
 
-A personal IndieWeb site built with [SvelteKit](https://kit.svelte.dev) and [mdsvex](https://mdsvex.pngwn.io).
+A personal IndieWeb site built with [SvelteKit](https://kit.svelte.dev), [mdsvex](https://mdsvex.pngwn.io), and [Bits UI](https://bits-ui.com).
 
-Matcha-green palette, markdown-based posts and projects, microformats2 markup (h-card, h-entry).
+High-density JP portal bento layout, 5 palettes (day, night, and 3 colorblind-safe modes), Pixel and Clean (`Libron`) font modes, markdown-based posts and projects, and microformats2 markup (`h-card`, `h-entry`).
 
 ## Stack
 
-- **Framework** — SvelteKit 2 + Svelte 5 (runes)
-- **Markdown** — mdsvex (`.md` files compile to Svelte components, smartypants enabled)
-- **Styling** — Custom CSS with design tokens in `src/app.css`
-- **Fonts** — Bundled Monocraft (Minecraft style)
-- **Analytics** — Vercel Web Analytics + Speed Insights (`@vercel/analytics`, `@vercel/speed-insights`)
-- **PDF rendering** — pdfjs-dist (resume page)
+- **Framework**: SvelteKit 2 + Svelte 5 (runes)
+- **UI Primitives**: Bits UI (`Dialog`, `Tabs`)
+- **Markdown**: mdsvex (`.md` files compile to Svelte components)
+- **Styling**: Custom CSS tokens in `src/app.css`
+- **Fonts**: Bundled `Departure Mono` (`@fontsource/departure-mono`) + `DotGothic16` + `Dela Gothic One` + `Bricolage Grotesk`, with local `Libron` for Clean Font Mode
+- **Analytics**: Vercel Web Analytics + Speed Insights (`@vercel/analytics`, `@vercel/speed-insights`)
+- **PDF rendering**: `pdfjs-dist` (resume page)
 
 ## Pages
 
 | Route | Description |
 |-------|-------------|
-| `/` | Home — hero, currently section, recent posts |
-| `/blog` | Post index |
-| `/blog/[slug]` | Individual post |
-| `/projects` | Projects index |
-| `/projects/[slug]` | Individual project |
-| `/games` | Destiny Weapon Wordle — unlimited rounds, length selection, local progress, animated pixel Xûr |
+| `/` | Home portal: tabbed feed, launch video hero, active projects, dot-matrix star finder, Spotify rotation, /now, and games hub |
+| `/blog` | Post index with tag filter |
+| `/blog/[slug]` | 3-column reading view with dynamic TOC, Cool Stuff I Did, related logs, and sticker board |
+| `/projects` | Projects index with tag filter |
+| `/projects/[slug]` | 3-column project log view |
+| `/games` | Games hub (Steam recently-played rotator, opinions) + legacy D2 Wordle minigame |
 | `/about` | About + h-card |
-| `/now` | /now page |
-| `/resume` | Resume |
-| `/search` | Full-text search across posts |
+| `/now` | /now snapshot + star finder + rotation |
+| `/resume` | Inline PDF viewer and download |
+| `/search` | Full-text search across posts and projects (`?q=` supported) |
 
 ## Weapon minigame
 
-The `/games` arsenal is curated in `src/lib/games/weapons.ts` and bundled with the
-client. Playing makes no requests to the Destiny API and requires no API key.
-Complete weapon names are normalized to A–Z (ignoring spaces, punctuation, and
-accents) and capped at eight letters. Add names to that file to extend the pool.
-Rounds and stats are saved in browser localStorage; unavailable storage falls back
-to playing for the current visit. The two-frame Xûr sprite is a local SVG component
-with a pause control and reduced-motion support.
+The legacy D2 Wordle arsenal is curated in `src/lib/games/weapons.ts` and bundled with the client. Playing makes no requests to the Destiny API and requires no API key. Complete weapon names are normalized to A-Z (ignoring spaces, punctuation, and accents) and capped at eight letters. Rounds and stats are saved in browser `localStorage`.
 
 Run the game logic checks with `npm run test:game`.
 
@@ -99,8 +94,6 @@ The static OG image (`static/og-image.png`) is generated via ImageMagick:
 npm run generate-og
 ```
 
-Requires ImageMagick (`magick` / `convert`) to be installed. The script lives in `scripts/generate-og.mjs` and produces a 1200×630 PNG for Open Graph / iMessage previews.
-
 ## Build & Deploy
 
 ```sh
@@ -108,15 +101,11 @@ npm run build
 npm run preview
 ```
 
-The project uses `@sveltejs/adapter-auto` and is deployed on Vercel. To deploy elsewhere, swap the adapter in `svelte.config.js` for the one matching your host (Netlify, Node, static, etc.).
+The project uses `@sveltejs/adapter-auto` and deploys on Vercel.
 
 ## Docker
-
-A multi-stage `Dockerfile` is included for containerised deployments:
 
 ```sh
 docker build -t indieweb .
 docker run -p 3000:3000 indieweb
 ```
-
-The build stage compiles the app; the runtime stage copies only the `build/` output and production dependencies, keeping the image lean.

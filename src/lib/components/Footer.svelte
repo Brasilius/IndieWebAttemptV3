@@ -1,108 +1,92 @@
 <script lang="ts">
-	import { page } from '$app/stores';
 	const year = new Date().getFullYear();
 
 	const socials = [
-		{ href: 'https://github.com/brasilius',    label: 'github',   rel: 'me noopener noreferrer' },
-		{ href: 'https://www.instagram.com/leoo.dev/',       label: 'instagram', rel: 'me noopener noreferrer' },
+		{ href: 'https://github.com/brasilius', label: 'github', rel: 'me noopener noreferrer' },
+		{ href: 'https://www.instagram.com/leoo.dev/', label: 'instagram', rel: 'me noopener noreferrer' }
 	];
 </script>
 
-<footer>
-	<div class="container" class:home-footer={$page.url.pathname === "/"}>
-		<!-- IndieWeb h-card (hidden, for parsers) -->
-		<div class="h-card" hidden>
-			<a class="u-url u-uid" href="https://nielslarsen.dev" rel="me">nielslarsen.dev</a>
-			<span class="p-name">Leo</span>
-			<span class="p-note">A personal site on the IndieWeb.</span>
-		</div>
-
-		<div class="inner">
-			<div class="left">
-				<span class="copy">&copy; {year} Leo</span>
-				<span class="sep" aria-hidden="true">/</span>
-				<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" rel="noopener" target="_blank">Yipee!</a>
+<footer class="portal-footer">
+	<div class="portal-wrap">
+		<div class="footer-card card">
+			<!-- IndieWeb h-card (hidden, for parsers) -->
+			<div class="h-card" hidden>
+				<a class="u-url u-uid" href="https://nielslarsen.dev" rel="me">nielslarsen.dev</a>
+				<span class="p-name">Leo</span>
+				<span class="p-note">A personal site on the IndieWeb.</span>
 			</div>
 
-			<nav class="socials" aria-label="Social links">
-				{#each socials as s}
-					<a href={s.href} rel={s.rel} target="_blank">{s.label}</a>
-				{/each}
-			</nav>
-		</div>
+			<div class="footer-inner">
+				<div class="left">
+					<span class="copy">&copy; {year} Leo</span>
+					<span class="sep" aria-hidden="true">/</span>
+					<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" rel="noopener noreferrer" target="_blank">
+						Yipee!
+					</a>
+				</div>
 
-		<div class="badges">
-			<a class="badge" href="https://indieweb.org" rel="noopener" target="_blank">IndieWeb</a>
-			<a class="badge" href="https://microformats.org" rel="noopener" target="_blank">microformats</a>
+				<div class="badges">
+					<a class="sticker" href="https://indieweb.org" rel="noopener noreferrer" target="_blank">IndieWeb</a>
+					<a class="sticker" href="https://microformats.org" rel="noopener noreferrer" target="_blank">microformats</a>
+					<a class="sticker" href="/sitemap.xml">sitemap</a>
+				</div>
+
+				<nav class="socials" aria-label="Social links">
+					{#each socials as s}
+						<a href={s.href} rel={s.rel} target="_blank">{s.label}</a>
+					{/each}
+				</nav>
+			</div>
 		</div>
 	</div>
 </footer>
 
 <style>
-	footer {
-		border-top: 1px solid var(--border);
-		/* extra bottom padding clears the home-indicator on notched iPhones */
-		padding-block: 2rem calc(2.5rem + env(safe-area-inset-bottom));
+	.portal-footer {
+		padding-bottom: calc(12px + env(safe-area-inset-bottom));
 	}
 
-	.home-footer { max-width: none; padding-inline: clamp(1rem, 5vw, 7rem); }
+	.footer-card {
+		padding: 10px 12px;
+	}
 
-	.inner {
+	.footer-inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-bottom: 1rem;
+		gap: 10px;
 	}
 
 	.left {
 		display: flex;
 		align-items: center;
-		gap: 0.6rem;
-		font-size: 0.85rem;
-		color: var(--text-muted);
+		gap: 8px;
+		font-size: 11px;
+		color: var(--ink-muted);
 	}
 
-	.sep { color: var(--text-muted); }
-
-	.left a {
-		color: var(--text-muted);
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		transition: color var(--t);
+	.left a:hover,
+	.socials a:hover {
+		color: var(--accent-1);
 	}
-	.left a:hover { color: var(--accent); }
-
-	.socials {
-		display: flex;
-		gap: 0.6rem;
-	}
-
-	.socials a {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--text-muted);
-		transition: color var(--t);
-	}
-	.socials a:hover { color: var(--accent); }
 
 	.badges {
 		display: flex;
-		gap: 0.4rem;
+		flex-wrap: wrap;
+		gap: 5px;
+	}
+	.badges a:hover {
+		background: var(--accent-3);
+		color: var(--on-accent-3);
 	}
 
-	.badge {
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		color: var(--text-muted);
-		border: 1px solid var(--border);
-		padding: 0.15rem 0.55rem;
-		border-radius: 0;
-		transition: color var(--t), border-color var(--t);
-	}
-	.badge:hover {
-		color: var(--accent);
-		border-color: var(--accent-ring);
+	.socials {
+		display: flex;
+		gap: 10px;
+		font-size: 11px;
+		text-transform: uppercase;
+		color: var(--ink-muted);
 	}
 </style>

@@ -1,88 +1,117 @@
 <script lang="ts">
 	import type { Project } from '$lib/projects.js';
+	import PixelIcon from './PixelIcon.svelte';
 
 	let { project, detailed = false }: { project: Project; detailed?: boolean } = $props();
 </script>
 
-<article class="pixel-card">
-	<a href="/projects/{project.slug}" class="card">
-		<div class="card-label"><span class="pixel-mark" aria-hidden="true"></span> PROJECT <span aria-hidden="true">↗</span></div>
+<article class="proj-card card">
+	<a href="/projects/{project.slug}" class="proj-link">
+		<div class="card-head">
+			<span class="card-head-title">
+				<PixelIcon name="rocket" size={12} />
+				<span>PROJECT</span>
+			</span>
+			<time datetime={project.date}>{project.date}</time>
+		</div>
+
 		{#if project.image}
-			<div class="card-image">
-				<img src={project.image} alt={project.imageAlt ?? project.title} />
+			<div class="proj-thumb">
+				<img src={project.image} alt={project.imageAlt ?? project.title} loading="lazy" />
 			</div>
 		{/if}
 
-		<div class="card-body" class:detailed>
+		<div class="card-body proj-body">
 			<h2>{project.title}</h2>
-			{#if detailed}
+			{#if detailed && project.description}
 				<p class="desc">{project.description}</p>
-				{#if project.tags?.length}<div class="tags">{#each project.tags as tag}<span class="tag">{tag}</span>{/each}</div>{/if}
 			{/if}
-			<span class="cta" aria-hidden="true">view project →</span>
+			<div class="proj-foot">
+				{#if detailed && project.tags?.length}
+					<div class="tag-rack">
+						{#each project.tags.slice(0, 5) as tag}
+							<span class="sticker">{tag}</span>
+						{/each}
+					</div>
+				{/if}
+				<span class="cta" aria-hidden="true">
+					<span>OPEN</span>
+					<PixelIcon name="arrow" size={11} />
+				</span>
+			</div>
 		</div>
 	</a>
 </article>
 
 <style>
-	.card {
+	.proj-card {
+		border: 1.5px solid var(--hairline);
+		transition: border-color var(--t);
+	}
+	.proj-card:is(:hover, :focus-within) {
+		border-color: var(--frame-accent);
+	}
+
+	.proj-link {
 		display: flex;
 		flex-direction: column;
-		text-decoration: none;
-		color: inherit;
 		height: 100%;
 	}
 
-	.card-image {
+	.proj-thumb {
 		aspect-ratio: 16 / 9;
+		background: #0F131A;
+		border-bottom: 1px solid var(--hairline);
 		overflow: hidden;
-		border-bottom: 1px solid var(--border);
-		background: var(--surface-2);
 	}
-
-	.card-image img {
+	.proj-thumb img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		display: block;
-
 	}
 
-	.card-body {
-		padding: 1.25rem 1.5rem;
+	.proj-body {
 		display: flex;
-		align-items: start;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 1rem;
+		flex-direction: column;
+		gap: 8px;
+		flex: 1;
 	}
 
 	h2 {
-		font-size: 1.05rem;
-		font-weight: 600;
-		color: var(--text);
-		line-height: 1.4;
-		transition: color var(--t);
-		margin: 0;
+		font-family: var(--font-body-active);
+		font-size: 1.02rem;
+		font-weight: 800;
+		line-height: 1.25;
+		overflow-wrap: anywhere;
+	}
+	.proj-card:is(:hover, :focus-within) h2 {
+		color: var(--accent-1);
 	}
 
-	article:is(:hover, :focus-within) h2 { color: var(--accent); }
+	.desc {
+		font-size: 12px;
+		color: var(--ink-muted);
+		line-height: 1.55;
+	}
+
+	.proj-foot {
+		margin-top: auto;
+		padding-top: 6px;
+		border-top: 1px solid var(--hairline);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
 
 	.cta {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		color: var(--accent);
-		white-space: nowrap;
-		flex-shrink: 0;
-		transition: color var(--t), letter-spacing var(--t);
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 10px;
+		font-weight: 700;
+		color: var(--accent-1);
 	}
-
-	article:is(:hover, :focus-within) .cta {
-		color: var(--accent);
-		letter-spacing: 0.03em;
-	}
-	.card-body.detailed { flex-direction: column; flex: 1; }
-	.desc { color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
-	.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-	.detailed .cta { margin-top: auto; padding-top: 0.5rem; }
 </style>
