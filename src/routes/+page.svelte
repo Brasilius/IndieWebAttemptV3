@@ -27,7 +27,6 @@
 	let activeTab = $state<FeedCat>('all');
 	let currentPage = $state(0);
 	let staticVideoMode = $state(false);
-	let videoBadge = $state('VIDEO LOOP');
 	let heroVideoEl: HTMLVideoElement | undefined;
 
 	function shortDate(d: string) {
@@ -108,15 +107,8 @@
 
 	onMount(() => {
 		const { slowConnection, reducedMotion } = getMediaPolicy();
-		if (reducedMotion) {
+		if (reducedMotion || slowConnection) {
 			staticVideoMode = true;
-			videoBadge = 'STATIC (REDUCED MOTION)';
-			heroVideoEl?.pause();
-			return;
-		}
-		if (slowConnection) {
-			staticVideoMode = true;
-			videoBadge = 'STATIC POSTER (SLOW NET)';
 			heroVideoEl?.pause();
 			return;
 		}
@@ -125,7 +117,6 @@
 		if (attempt && typeof attempt.catch === 'function') {
 			attempt.catch(() => {
 				staticVideoMode = true;
-				videoBadge = 'STATIC POSTER';
 			});
 		}
 	});
@@ -307,7 +298,6 @@
 									poster="/teamphoto.jpg"
 									onerror={() => {
 										staticVideoMode = true;
-										videoBadge = 'STATIC FALLBACK';
 									}}
 								>
 									<source src="/videos/LVFullLaunch(trim).mp4" type="video/mp4" />
@@ -317,10 +307,6 @@
 									src="/teamphoto.jpg"
 									alt="NASA USLI rocket launch team static poster"
 								/>
-								<div class="media-overlay-bar">
-									<span class="media-chip live">{videoBadge}</span>
-									<span class="media-chip">USLI 25-26</span>
-								</div>
 							</div>
 							<div class="hero-caption">
 								<div>
@@ -646,32 +632,6 @@
 	}
 	.hero-video-stage.static-mode img.hero-poster {
 		display: block;
-	}
-
-	.media-overlay-bar {
-		position: absolute;
-		left: 8px;
-		right: 8px;
-		top: 8px;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 6px;
-		pointer-events: none;
-	}
-
-	.media-chip {
-		background: rgba(14, 16, 20, 0.85);
-		color: #F2F0E8;
-		padding: 2px 6px;
-		font-size: 10px;
-		font-weight: 700;
-		border: 1px solid rgba(255, 255, 255, 0.22);
-		text-transform: uppercase;
-	}
-	.media-chip.live {
-		border-color: var(--accent-3);
-		color: var(--accent-3);
 	}
 
 	.hero-caption {
