@@ -1,214 +1,395 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
-	import { onMount } from 'svelte';
 	import PixelLogo from './PixelLogo.svelte';
+	import PixelIcon, { type PixelIconName } from './PixelIcon.svelte';
 	import ThemePicker from './ThemePicker.svelte';
 
-	const links = [
-		{ href: '/about',    label: 'about'    },
-		{ href: '/blog',     label: 'blog'     },
-		{ href: '/projects', label: 'projects' },
-		{ href: '/games',    label: 'games'    },
-		{ href: '/resume',   label: 'resume'   },
-		{ href: '/now',      label: 'now'      },
+	export interface SearchIndexItem {
+		href: string;
+		title: string;
+		kind: 'BLOG' | 'PROJ';
+		tags: string[];
+	}
+
+	let { searchItems = [] }: { searchItems?: SearchIndexItem[] } = $props();
+
+	const serviceLinks: { href: string; label: string; icon: PixelIconName }[] = [
+		{ href: '/', label: 'TOP', icon: 'star' },
+		{ href: '/projects', label: 'PROJECTS', icon: 'rocket' },
+		{ href: '/blog', label: 'BLOG', icon: 'book' },
+		{ href: '/now', label: 'NOW', icon: 'clock' },
+		{ href: '/games', label: 'GAMES', icon: 'gamepad' },
+		{ href: '/about', label: 'ABOUT', icon: 'user' },
+		{ href: '/resume', label: 'RESUME', icon: 'doc' },
+		{ href: '/search', label: 'INDEX', icon: 'search' }
 	];
+
+	let query = $state('');
+	let dropdownOpen = $state(false);
+	let emptyHint = $state(false);
+	let searchWrap: HTMLDivElement | undefined;
 
 	function isActive(href: string) {
 		const path = $page.url.pathname;
-		return path === href || (href !== '/' && path.startsWith(href + '/'));
+		if (href === '/') return path === '/';
+		return path === href || path.startsWith(href + '/');
 	}
 
-	let navList: HTMLUListElement;
+	let displayQuery = $derived(query.trim().length > 32 ? query.trim().slice(0, 32) + '...' : query.trim());
 
-	onMount(() => {
-		// Scroll the active link into view so the current page is always visible
-		const active = navList?.querySelector<HTMLAnchorElement>('a.active');
-		active?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+	let matches = $derived.by(() => {
+		const q = query.trim().toLowerCase();
+		if (!q) return [];
+		return searchItems
+			.filter((item) => {
+				const hay = [item.title, item.kind, ...item.tags].join(' ').toLowerCase();
+				return hay.includes(q);
+			})
+			.slice(0, 10);
 	});
+
+	function handleInput() {
+		emptyHint = false;
+		dropdownOpen = query.trim().length > 0;
+	}
+
+	function handleSubmit(event: SubmitEvent) {
+		event.preventDefault();
+		const trimmed = query.trim();
+		if (!trimmed) {
+			emptyHint = true;
+			dropdownOpen = true;
+			return;
+		}
+		dropdownOpen = false;
+		goto(`/search?q=${encodeURIComponent(trimmed)}`);
+	}
+
+	function clearSearch() {
+		query = '';
+		emptyHint = false;
+		dropdownOpen = false;
+	}
+
+	function handleWindowClick(event: MouseEvent) {
+		if (searchWrap && event.target instanceof Node && !searchWrap.contains(event.target)) {
+			dropdownOpen = false;
+		}
+	}
+
+	function handleWindowKey(event: KeyboardEvent) {
+		if (event.key === 'Escape' && dropdownOpen) {
+			dropdownOpen = false;
+		}
+	}
 </script>
 
-<header>
-	<nav class="container" aria-label="Primary navigation">
-		<a href="/" class="logo" aria-label="Home">
-			<PixelLogo />
-		</a>
+<svelte:window onclick={handleWindowClick} onkeydown={handleWindowKey} />
 
-		<ul role="list" bind:this={navList}>
-			{#each links as link}
-				<li>
-					<a href={link.href} class:active={isActive(link.href)} aria-current={isActive(link.href) ? "page" : undefined}>
-						{link.label}
-					</a>
-				</li>
-			{/each}
-		</ul>
-
-		<div class="controls">
-			<a href="/search" class="search-btn" aria-label="Search" class:active={isActive('/search')}>
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<circle cx="11" cy="11" r="8"/>
-					<line x1="21" y1="21" x2="16.65" y2="16.65"/>
-				</svg>
+<header class="portal-header">
+	<div class="portal-wrap header-stack">
+		<div class="masthead">
+			<a href="/" class="logo-link" aria-label="Home">
+				<span class="logo-box">
+					<PixelLogo animated />
+				</span>
 			</a>
 
-			<ThemePicker />
+			<div class="search-wrap" bind:this={searchWrap}>
+				<form class="search-bar" role="search" onsubmit={handleSubmit}>
+					<input
+						type="search"
+						placeholder="Search /projects, /blog, /games, /now..."
+						aria-label="Search site"
+						autocomplete="off"
+						bind:value={query}
+						oninput={handleInput}
+						onfocus={() => {
+							if (query.trim().length > 0) dropdownOpen = true;
+						}}
+					/>
+					{#if query.length > 0}
+						<button type="button" class="search-clear" onclick={clearSearch} aria-label="Clear search">
+							CLR
+						</button>
+					{/if}
+					<button type="submit" class="search-submit">
+						<PixelIcon name="search" size={14} />
+						<span>SEARCH</span>
+					</button>
+				</form>
+
+				{#if dropdownOpen}
+					<div class="search-results" role="region" aria-live="polite">
+						{#if emptyHint && !query.trim()}
+							<div class="search-empty">Enter a keyword (example: linux, nasa, bell, svelte).</div>
+						{:else}
+							<div class="search-res-head">
+								<span>{matches.length} match{matches.length === 1 ? '' : 'es'} for "{displayQuery}"</span>
+								<button type="button" onclick={() => (dropdownOpen = false)}>CLOSE</button>
+							</div>
+							{#if matches.length === 0}
+								<div class="search-empty">
+									No quick matches for "{displayQuery}". Press Enter for full-text search.
+								</div>
+							{:else}
+								{#each matches as hit}
+									<a
+										href={hit.href}
+										class="search-res-item"
+										onclick={() => (dropdownOpen = false)}
+									>
+										<span class="search-res-title">{hit.title}</span>
+										<span class="sticker">{hit.kind}</span>
+									</a>
+								{/each}
+							{/if}
+						{/if}
+					</div>
+				{/if}
+			</div>
+
+			<div class="mast-actions">
+				<a class="action-btn resume-btn" href="/resume">
+					<PixelIcon name="doc" size={14} />
+					<span>resume.pdf</span>
+				</a>
+				<ThemePicker />
+			</div>
 		</div>
-	</nav>
+
+		<nav class="service-strip" aria-label="Primary navigation">
+			{#each serviceLinks as link}
+				<a
+					class={['svc-link', isActive(link.href) && 'active']}
+					href={link.href}
+					aria-current={isActive(link.href) ? 'page' : undefined}
+				>
+					<PixelIcon name={link.icon} size={13} />
+					<span>{link.label}</span>
+				</a>
+			{/each}
+		</nav>
+	</div>
 </header>
 
 <style>
-	header {
-		position: sticky;
-		top: 0;
-		z-index: 100;
-		height: calc(var(--nav-height) + env(safe-area-inset-top));
-		display: flex;
-		align-items: center;
-		/* solid fallback for iOS < 16.2 which doesn't support color-mix() */
-		background: var(--bg);
-		background: color-mix(in srgb, var(--bg) 80%, transparent);
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
-		border-bottom: 1px solid var(--border);
-		/* push nav content below the notch/Dynamic Island */
-		padding-top: env(safe-area-inset-top);
+	.portal-header {
+		padding-top: calc(10px + env(safe-area-inset-top));
+		padding-bottom: 10px;
 	}
 
-	nav {
-		max-width: none;
-		padding-inline: clamp(1rem, 2vw, 3rem);
+	.header-stack {
 		display: grid;
-		grid-template-columns: 1fr auto 1fr;
-		align-items: center;
-		justify-content: space-between;
+		gap: 8px;
 	}
 
-	/* Logo */
-	.logo {
-		display: flex;
+	.masthead {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
-		width: 64px;
+		gap: 12px;
+		background: var(--panel);
+		border: 2px solid var(--frame-accent);
+		border-radius: var(--radius-frame);
+		padding: 8px 12px;
+		position: relative;
+	}
+
+	.logo-link {
+		display: inline-flex;
+		align-items: center;
 		min-height: 44px;
+		padding: 4px 2px;
 		flex-shrink: 0;
-		margin-right: 0.5rem;
-		text-decoration: none;
-		color: var(--text);
-		transition: opacity var(--t);
 	}
-	.logo:hover { opacity: 0.8; color: var(--text); }
-
-	/* Nav links */
-	ul {
-		list-style: none;
-		display: flex;
-		gap: 0.15rem;
-	}
-
-	ul a {
+	.logo-box {
 		display: block;
-		padding: 0.45rem 0.75rem;
-		font-family: var(--font-mono);
-		font-size: 0.82rem;
+		width: 78px;
+	}
+
+	.search-wrap {
+		position: relative;
+		min-width: 0;
+	}
+
+	.search-bar {
+		display: flex;
+		align-items: stretch;
+		background: var(--panel-2);
+		border: 1.5px solid var(--hairline);
+		border-radius: var(--radius-chip);
+		transition: border-color var(--t);
+	}
+	.search-bar:focus-within {
+		border-color: var(--frame-secondary);
+	}
+	.search-bar input {
+		flex: 1;
+		min-width: 0;
+		border: none;
+		background: transparent;
+		padding: 9px 10px;
+		font-size: 12px;
+		color: var(--ink);
+		outline: none;
+	}
+	.search-bar input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	.search-clear {
+		padding: 0 8px;
+		font-size: 11px;
 		color: var(--ink-muted);
-		border-bottom: 2px solid transparent;
-		transition: color var(--t), border-color var(--t);
-		text-decoration: none;
+	}
+	.search-clear:hover {
+		color: var(--accent-1);
 	}
 
-	ul a:hover {
-		color: var(--ink-primary);
-		border-bottom-color: var(--rule-strong);
+	.search-submit {
+		background: var(--accent-1);
+		color: var(--on-accent-1);
+		padding: 0 12px;
+		min-height: 38px;
+		font-weight: 700;
+		font-size: 11px;
+		text-transform: uppercase;
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		flex-shrink: 0;
+	}
+	.search-submit:hover {
+		opacity: 0.9;
 	}
 
-	ul a.active {
-		color: var(--accent-signal);
-		border-bottom-color: var(--accent-signal);
+	.search-results {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		right: 0;
+		z-index: 400;
+		background: var(--panel);
+		border: 2px solid var(--frame-secondary);
+		border-radius: var(--radius-frame);
+		max-height: 300px;
+		overflow-y: auto;
+	}
+	.search-res-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 6px 10px;
+		background: var(--panel-2);
+		border-bottom: 1px solid var(--hairline);
+		font-size: 10px;
+		color: var(--ink-muted);
+		text-transform: uppercase;
+	}
+	.search-res-item {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 8px;
+		padding: 8px 10px;
+		border-bottom: 1px solid var(--hairline);
+		font-size: 12px;
+	}
+	.search-res-item:last-child {
+		border-bottom: none;
+	}
+	.search-res-item:hover {
+		background: var(--panel-hover);
+	}
+	.search-res-title {
+		overflow-wrap: anywhere;
+		min-width: 0;
+	}
+	.search-empty {
+		padding: 12px 10px;
+		font-size: 12px;
+		color: var(--ink-muted);
+		overflow-wrap: anywhere;
 	}
 
-	/* Controls group (search + theme toggle) */
-	.controls {
-		justify-self: end;
+	.mast-actions {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
+		gap: 6px;
+		flex-shrink: 0;
+	}
+	.resume-btn {
+		min-height: 38px;
 	}
 
-	/* Search button — 44×44 touch target (Apple HIG minimum) */
-	.search-btn {
+	.service-strip {
+		display: grid;
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+		gap: 5px;
+	}
+
+	.svc-link {
+		min-height: 38px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 44px;
-		height: 44px;
-		border-radius: var(--radius);
-		color: var(--text-muted);
-		text-decoration: none;
-		transition: color var(--t), background var(--t);
+		gap: 5px;
+		padding: 6px 4px;
+		background: var(--panel);
+		border-radius: var(--radius-chip);
+		font-size: 11px;
+		font-weight: 700;
+		text-transform: uppercase;
+		transition: background var(--t), color var(--t);
+	}
+	.svc-link:hover {
+		background: var(--panel-hover);
+		color: var(--accent-1);
+	}
+	.svc-link.active {
+		background: var(--accent-1);
+		color: var(--on-accent-1);
 	}
 
-	.search-btn:hover,
-	.search-btn.active {
-		color: var(--accent);
-		background: var(--accent-glow);
-	}
-
-	/* --- Mobile nav: single-row with horizontally scrollable links --- */
-	@media (max-width: 600px) {
-		nav {
-			display: flex;
-			flex-wrap: nowrap;
-			gap: 0;
+	@media (max-width: 680px) {
+		.portal-header {
+			padding-top: calc(8px + env(safe-area-inset-top));
+			padding-bottom: 8px;
 		}
-
-		.logo { width: 52px; }
-
-		/* Scrollable link strip */
-		ul {
-			flex: 1;
-			min-width: 0; /* allow flex child to shrink below content size */
-			flex-wrap: nowrap;
-			justify-content: flex-start;
-			gap: 0;
-			overflow-x: auto;
-			overflow-y: hidden;
-			/* hide the scrollbar on all browsers */
-			scrollbar-width: none;
-			-ms-overflow-style: none;
-			/* subtle fade at both edges to hint at swipeable content */
-			-webkit-mask-image: linear-gradient(
-				to right,
-				transparent 0%,
-				black 8%,
-				black 85%,
-				transparent 100%
-			);
-			mask-image: linear-gradient(
-				to right,
-				transparent 0%,
-				black 8%,
-				black 85%,
-				transparent 100%
-			);
+		.masthead {
+			grid-template-columns: auto 1fr;
+			row-gap: 8px;
+			padding: 8px 10px;
 		}
-
-		ul::-webkit-scrollbar {
-			display: none;
+		.mast-actions {
+			justify-self: end;
 		}
-
-		ul a {
-			font-size: 0.78rem;
-			padding: 0.35rem 0.6rem;
-			white-space: nowrap;
+		.search-wrap {
+			grid-column: 1 / -1;
+			order: 3;
+		}
+		.service-strip {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 
-	/* Extra-small (iPhone SE 320px) — tighten further */
-	@media (max-width: 375px) {
-		ul a {
-			font-size: 0.73rem;
-			padding: 0.3rem 0.5rem;
+	@media (max-width: 380px) {
+		.logo-box {
+			width: 64px;
 		}
-
-		.logo { width: 46px; }
+		.resume-btn {
+			padding: 0 8px;
+			font-size: 10px;
+		}
+		.service-strip {
+			gap: 4px;
+		}
+		.svc-link {
+			font-size: 10px;
+			padding: 5px 2px;
+			gap: 3px;
+		}
 	}
 </style>

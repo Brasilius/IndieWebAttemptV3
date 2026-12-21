@@ -24,4 +24,3 @@ A personal portfolio website designed to host a record of both professional achi
 - Markdown blog posts for easy updates
 - Responsive design (thanks to svelte compilation)
 - Light Mode + Dark Mode (tasteful color choices)
-

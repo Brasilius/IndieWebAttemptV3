@@ -4,5 +4,5 @@ import type { PageLoad } from './$types';
 
 export const load: PageLoad = async () => {
 	const [posts, projects] = await Promise.all([getPosts(), getProjects()]);
-	return { posts: posts.slice(0, 4), projects: projects.slice(0, 4) };
+	return { posts, projects };
 };
