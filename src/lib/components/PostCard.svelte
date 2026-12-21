@@ -1,86 +1,86 @@
 <script lang="ts">
 	import type { Post } from '$lib/posts.js';
+	import PixelIcon from './PixelIcon.svelte';
 
 	let { post }: { post: Post } = $props();
 
 	function formatDate(d: string) {
 		return new Date(d).toLocaleDateString('en-US', {
-			year: 'numeric', month: 'short', day: 'numeric'
+			year: 'numeric',
+			month: 'short',
+			day: 'numeric'
 		});
 	}
 </script>
 
-<article class="pixel-card">
-	<a href="/blog/{post.slug}" class="card">
-		<div class="card-label"><span class="pixel-mark" aria-hidden="true"></span> FIELD NOTES <span aria-hidden="true">↗</span></div>
-		<div class="card-body">
-		<div class="meta">
+<article class="post-card card">
+	<a href="/blog/{post.slug}" class="post-link">
+		<div class="card-head">
+			<span class="card-head-title">
+				<PixelIcon name="book" size={12} />
+				<span>WRITING</span>
+			</span>
 			<time datetime={post.date}>{formatDate(post.date)}</time>
-			{#if post.tags?.length}
-				<div class="tags" aria-label="Tags">
-					{#each post.tags.slice(0, 3) as tag}
-						<span class="tag">{tag}</span>
-					{/each}
-				</div>
-			{/if}
 		</div>
-
-		<h2>{post.title}</h2>
-
-		{#if post.description}
-			<p class="desc">{post.description}</p>
-		{/if}
-
-		<span class="cta" aria-hidden="true">read entry →</span>
+		<div class="card-body post-body">
+			<h2>{post.title}</h2>
+			{#if post.description}
+				<p class="desc">{post.description}</p>
+			{/if}
+			<div class="post-foot">
+				{#if post.tags?.length}
+					<div class="tag-rack" aria-label="Tags">
+						{#each post.tags.slice(0, 4) as tag}
+							<span class="sticker">{tag}</span>
+						{/each}
+					</div>
+				{/if}
+				<span class="cta" aria-hidden="true">
+					<span>READ</span>
+					<PixelIcon name="arrow" size={11} />
+				</span>
+			</div>
 		</div>
 	</a>
 </article>
 
 <style>
-	.card {
-		display: block;
+	.post-card {
+		border: 1.5px solid var(--hairline);
+		transition: border-color var(--t);
+	}
+	.post-card:is(:hover, :focus-within) {
+		border-color: var(--frame-accent);
+	}
 
-		text-decoration: none;
-		color: inherit;
+	.post-link {
+		display: flex;
+		flex-direction: column;
 		height: 100%;
 	}
 
-	.meta {
+	.post-body {
 		display: flex;
-		align-items: center;
-		gap: 0.65rem;
-		margin-bottom: 0.75rem;
-		flex-wrap: wrap;
-	}
-
-	time {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--text-muted);
-	}
-
-	.tags {
-		display: flex;
-		gap: 0.3rem;
-		flex-wrap: wrap;
+		flex-direction: column;
+		gap: 8px;
+		flex: 1;
 	}
 
 	h2 {
-		font-size: 1.15rem;
-		font-weight: 600;
-		color: var(--text);
-		margin-bottom: 0.5rem;
-		line-height: 1.4;
-		transition: color var(--t);
+		font-family: var(--font-body-active);
+		font-size: 1.05rem;
+		font-weight: 800;
+		line-height: 1.25;
+		overflow-wrap: anywhere;
+	}
+	.post-card:is(:hover, :focus-within) h2 {
+		color: var(--accent-1);
 	}
 
-	article:is(:hover, :focus-within) h2 { color: var(--accent); }
-
 	.desc {
-		font-size: 0.875rem;
-		color: var(--text-muted);
-		line-height: 1.6;
-		margin-bottom: 1.25rem;
+		font-size: 12px;
+		color: var(--ink-muted);
+		line-height: 1.55;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
@@ -88,16 +88,24 @@
 		overflow: hidden;
 	}
 
-	.cta {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		color: var(--accent);
-		transition: color var(--t), letter-spacing var(--t);
+	.post-foot {
+		margin-top: auto;
+		padding-top: 6px;
+		border-top: 1px solid var(--hairline);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
 	}
 
-	article:is(:hover, :focus-within) .cta {
-		color: var(--accent);
-		letter-spacing: 0.03em;
+	.cta {
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 10px;
+		font-weight: 700;
+		color: var(--accent-1);
 	}
-	.card-body { padding: 1.25rem; }
 </style>
