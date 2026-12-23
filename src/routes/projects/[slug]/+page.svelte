@@ -221,7 +221,7 @@
 					</span>
 				</div>
 				<div class="card-body">
-					<p class="replace-me" style="margin-bottom:8px;font-size:11px;">REPLACE-ME</p>
+					<p class="replace-me" style="margin-bottom:8px;font-size:11px;"></p>
 					<div class="tag-rack">
 						{#each data.metadata.tags ?? ['hardware', 'software'] as tag, i}
 							<span class={`sticker ${['s1 tilt-l', 's2 tilt-r', 's3', 's4 tilt-l'][i % 4]}`}>
