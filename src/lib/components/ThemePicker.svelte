@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
 	import { page } from '$app/stores';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import PixelIcon from './PixelIcon.svelte';
 
 	interface ThemeOption {
@@ -49,6 +49,7 @@
 	let open = $state(false);
 	let activeTheme = $state('day');
 	let fontMode = $state<'pixel' | 'clean'>('pixel');
+	let themeButtons = $state<(HTMLButtonElement | null)[]>([]);
 
 	onMount(() => {
 		const savedTheme = localStorage.getItem('theme');
@@ -67,13 +68,31 @@
 		document.documentElement.dataset.font = fontMode;
 	});
 
-	function selectTheme(id: string) {
+	$effect(() => {
+		if (!open) return;
+		tick().then(() => {
+			const idx = themes.findIndex((t) => t.id === activeTheme);
+			themeButtons[idx >= 0 ? idx : 0]?.focus();
+		});
+	});
+
+	function applyTheme(id: string) {
 		activeTheme = id;
 		document.documentElement.dataset.theme = id;
 		try {
 			localStorage.setItem('theme', id);
 		} catch {}
-		open = false;
+	}
+
+	function selectTheme(id: string, closeModal = true) {
+		applyTheme(id);
+		if (closeModal) open = false;
+	}
+
+	function moveThemeSelection(nextIndex: number) {
+		const wrapped = ((nextIndex % themes.length) + themes.length) % themes.length;
+		applyTheme(themes[wrapped].id);
+		themeButtons[wrapped]?.focus();
 	}
 
 	function setFontMode(mode: 'pixel' | 'clean') {
@@ -101,6 +120,47 @@
 
 		if (!open) return;
 
+		const currentIdx = Math.max(
+			0,
+			themes.findIndex((t) => t.id === activeTheme)
+		);
+
+		if (event.key === 'ArrowDown') {
+			event.preventDefault();
+			moveThemeSelection(currentIdx + 1);
+			return;
+		}
+
+		if (event.key === 'ArrowUp') {
+			event.preventDefault();
+			moveThemeSelection(currentIdx - 1);
+			return;
+		}
+
+		if (event.key === 'Home') {
+			event.preventDefault();
+			moveThemeSelection(0);
+			return;
+		}
+
+		if (event.key === 'End') {
+			event.preventDefault();
+			moveThemeSelection(themes.length - 1);
+			return;
+		}
+
+		if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			setFontMode('pixel');
+			return;
+		}
+
+		if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			setFontMode('clean');
+			return;
+		}
+
 		if (event.key === 't' || event.key === 'T') {
 			event.preventDefault();
 			setFontMode(fontMode === 'clean' ? 'pixel' : 'clean');
@@ -111,7 +171,7 @@
 			const chosen = themes[Number(event.key) - 1];
 			if (chosen) {
 				event.preventDefault();
-				selectTheme(chosen.id);
+				selectTheme(chosen.id, true);
 			}
 		}
 	}
@@ -136,12 +196,15 @@
 				<Dialog.Close class="theme-close" aria-label="Close theme picker">ESC</Dialog.Close>
 			</div>
 
-			<div class="theme-body">
-				{#each themes as opt}
+			<div class="theme-body" role="radiogroup" aria-label="Color themes">
+				{#each themes as opt, idx}
 					<button
 						type="button"
+						role="radio"
+						aria-checked={activeTheme === opt.id}
+						bind:this={themeButtons[idx]}
 						class={['theme-opt', activeTheme === opt.id && 'active']}
-						onclick={() => selectTheme(opt.id)}
+						onclick={() => selectTheme(opt.id, true)}
 					>
 						<div>
 							<span class="opt-name">{opt.name}</span>
@@ -180,8 +243,8 @@
 			</div>
 
 			<div class="theme-foot">
-				<span>Keys 1-5 select palette</span>
-				<span>ESC closes</span>
+				<span>Arrows or 1-5 select</span>
+				<span>Enter / ESC closes</span>
 			</div>
 		</Dialog.Content>
 	</Dialog.Portal>

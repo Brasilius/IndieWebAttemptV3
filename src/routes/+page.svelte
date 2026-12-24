@@ -6,6 +6,17 @@
 	import StarFinder from '$lib/components/StarFinder.svelte';
 	import SteamShelf from '$lib/components/SteamShelf.svelte';
 	import SpotifyRotation from '$lib/components/SpotifyRotation.svelte';
+	import NewsWire from '$lib/components/NewsWire.svelte';
+	import WorldWeather from '$lib/components/WorldWeather.svelte';
+	import FxTicker from '$lib/components/FxTicker.svelte';
+	import SverigesRadioCard from '$lib/components/SverigesRadioCard.svelte';
+	import HolidaysCard from '$lib/components/HolidaysCard.svelte';
+	import OuSoonersCard from '$lib/components/OuSoonersCard.svelte';
+	import IssTrackerCard from '$lib/components/IssTrackerCard.svelte';
+	import LaunchManifestCard from '$lib/components/LaunchManifestCard.svelte';
+	import SpaceWeatherMoonCard from '$lib/components/SpaceWeatherMoonCard.svelte';
+	import LaAirQualityCard from '$lib/components/LaAirQualityCard.svelte';
+	import type { WorldPayload } from '$lib/world-types';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -28,6 +39,21 @@
 	let currentPage = $state(0);
 	let staticVideoMode = $state(false);
 	let heroVideoEl: HTMLVideoElement | undefined;
+	let worldData = $state<WorldPayload | null>(null);
+	let worldLoading = $state(true);
+	let worldDeferred = $state(false);
+
+	async function loadWorldWidgets() {
+		worldDeferred = false;
+		worldLoading = true;
+		try {
+			const res = await fetch('/api/world');
+			if (res.ok) {
+				worldData = (await res.json()) as WorldPayload;
+			}
+		} catch {}
+		worldLoading = false;
+	}
 
 	function shortDate(d: string) {
 		const dt = new Date(d);
@@ -107,6 +133,13 @@
 
 	onMount(() => {
 		const { slowConnection, reducedMotion } = getMediaPolicy();
+		if (slowConnection) {
+			worldDeferred = true;
+			worldLoading = false;
+		} else {
+			loadWorldWidgets();
+		}
+
 		if (reducedMotion || slowConnection) {
 			staticVideoMode = true;
 			heroVideoEl?.pause();
@@ -191,6 +224,10 @@
 			</section>
 
 			<SpotifyRotation />
+
+			<SverigesRadioCard radio={worldData?.radio ?? null} loading={worldLoading} />
+
+			<HolidaysCard calendar={worldData?.calendar ?? null} loading={worldLoading} />
 
 			<section class="card">
 				<div class="card-head accent-3">
@@ -287,41 +324,47 @@
 					<div class="feed-split">
 						<!-- Featured Rocket Launch Video Hero -->
 						<article class="hero-media-card">
-							<div class={['hero-video-stage', staticVideoMode && 'static-mode']}>
-								<video
-									bind:this={heroVideoEl}
-									muted
-									autoplay
-									loop
-									playsinline
-									preload="metadata"
-									poster="/teamphoto.jpg"
-									onerror={() => {
-										staticVideoMode = true;
-									}}
-								>
-									<source src="/videos/LVFullLaunch(trim).mp4" type="video/mp4" />
-								</video>
-								<img
-									class="hero-poster"
-									src="/teamphoto.jpg"
-									alt="NASA USLI rocket launch team static poster"
-								/>
-							</div>
-							<div class="hero-caption">
-								<div>
-									<span class="sticker s3">FEATURED LAUNCH</span>
-									<h1 class="hero-title">NASA USLI Challenge 2025-2026</h1>
-									<p class="replace-me" style="margin-top:4px;font-size:12px;">we are go for liftoff.</p>
+							<a
+								href="/projects/boomer-rocket-team"
+								class="hero-card-link"
+								aria-label="Open NASA USLI Challenge 2025-2026 project"
+							>
+								<div class={['hero-video-stage', staticVideoMode && 'static-mode']}>
+									<video
+										bind:this={heroVideoEl}
+										muted
+										autoplay
+										loop
+										playsinline
+										preload="metadata"
+										poster="/teamphoto.jpg"
+										onerror={() => {
+											staticVideoMode = true;
+										}}
+									>
+										<source src="/videos/LVFullLaunch(trim).mp4" type="video/mp4" />
+									</video>
+									<img
+										class="hero-poster"
+										src="/teamphoto.jpg"
+										alt="NASA USLI rocket launch team static poster"
+									/>
 								</div>
-								<div class="hero-foot">
-									<span>C++ / PYTHON / CFD / FEA</span>
-									<a href="/projects/boomer-rocket-team" class="sticker s1">
-										<span>OPEN</span>
-										<PixelIcon name="arrow" size={10} />
-									</a>
+								<div class="hero-caption">
+									<div>
+										<span class="sticker s3">FEATURED LAUNCH</span>
+										<h1 class="hero-title">NASA USLI Challenge 2025-2026</h1>
+										<p class="replace-me" style="margin-top:4px;font-size:12px;">we are go for liftoff.</p>
+									</div>
+									<div class="hero-foot">
+										<span>C++ / PYTHON / CFD / FEA</span>
+										<span class="sticker s1 hero-open">
+											<span>OPEN</span>
+											<PixelIcon name="arrow" size={10} />
+										</span>
+									</div>
 								</div>
-							</div>
+							</a>
 						</article>
 
 						<!-- Capped / Paginated Yahoo JP Topic Feed -->
@@ -361,6 +404,26 @@
 					</div>
 				</Tabs.Root>
 			</section>
+
+			<!-- Sweden & Brazil News Wire (Aftonbladet + G1) -->
+			<NewsWire
+				items={worldData?.news ?? []}
+				loading={worldLoading}
+				deferred={worldDeferred}
+				onLoad={loadWorldWidgets}
+			/>
+
+			<!-- FX Rates (USD / SEK / BRL) -->
+			<FxTicker quotes={worldData?.fx ?? []} loading={worldLoading} />
+
+			<!-- OU Sooners Football + LA Air Quality (left) & Orbital Launch Manifest (right) -->
+			<div class="dual-widget-row">
+				<div class="dual-subcol">
+					<OuSoonersCard data={worldData?.ouFootball ?? null} loading={worldLoading} />
+					<LaAirQualityCard air={worldData?.airQuality ?? null} loading={worldLoading} />
+				</div>
+				<LaunchManifestCard launches={worldData?.launches ?? []} loading={worldLoading} />
+			</div>
 
 			<!-- Active Projects -->
 			<section class="card">
@@ -441,9 +504,18 @@
 			</section>
 		</div>
 
-		<!-- RIGHT RAIL: Dot-Matrix Analog Star Finder + /now + Full Games Hub -->
+		<!-- RIGHT RAIL: Astronomy Stack + World Clocks/WX + /now + Full Games Hub -->
 		<aside class="col">
 			<StarFinder />
+
+			<IssTrackerCard iss={worldData?.iss ?? null} loading={worldLoading} />
+
+			<SpaceWeatherMoonCard
+				spaceWeather={worldData?.spaceWeather ?? null}
+				loading={worldLoading}
+			/>
+
+			<WorldWeather cities={worldData?.weather ?? []} loading={worldLoading} />
 
 			<section class="card">
 				<div class="card-head accent-3">
@@ -610,6 +682,24 @@
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
+		transition: border-color var(--t);
+	}
+	.hero-media-card:is(:hover, :focus-within) {
+		border-color: var(--frame-secondary);
+	}
+
+	.hero-card-link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		color: inherit;
+	}
+	.hero-card-link:is(:hover, :focus-visible) .hero-title {
+		color: var(--accent-1);
+	}
+	.hero-card-link:is(:hover, :focus-visible) .hero-open {
+		background: var(--accent-2);
+		color: var(--on-accent-2);
 	}
 
 	.hero-video-stage {
@@ -797,6 +887,19 @@
 		align-items: start;
 	}
 
+	.dual-widget-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		align-items: stretch;
+	}
+	.dual-subcol {
+		display: grid;
+		gap: 10px;
+		min-width: 0;
+		align-content: start;
+	}
+
 	/* Games Card Internals */
 	.games-opinions {
 		list-style: none;
@@ -887,7 +990,8 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.proj-grid,
-		.build-grid {
+		.build-grid,
+		.dual-widget-row {
 			grid-template-columns: 1fr;
 		}
 	}

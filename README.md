@@ -32,7 +32,8 @@ High-density JP portal bento layout, 5 palettes (day, night, and 3 colorblind-sa
 <<<<<<< HEAD
 | Route | Purpose |
 |-------|---------|
-| `/` | Portal home (tabbed feed, launch video hero, active projects, dot-matrix star finder, Spotify rotation, `/now`, games hub) |
+| `/` | Portal home (tabbed feed, clickable launch hero, Aftonbladet + g1 wire, FX ticker, OU Sooners CFB, launch manifest, ISS tracker, solar Kp & moon, star finder, Stockholm/Sao Paulo/El Segundo weather, SR P3, SE/BR calendar, Spotify rotation, `/now`, games hub) |
+| `/api/world` | Cached server proxy for SE + BR, OU CFB, and astronomy feeds (Aftonbladet, g1, SMHI, Open-Meteo, AwesomeAPI, Sveriges Radio, Svenska Dagar, BrasilAPI, ESPN, WhereTheISS, Launch Library 2, NOAA SWPC) |
 | `/blog`, `/blog/[slug]` | Writing index and 3-column reading view with auto TOC |
 | `/projects`, `/projects/[slug]` | Project archive and 3-column build log view |
 | `/games` | Games hub (Steam recently-played rotator, opinions) + legacy D2 Wordle |

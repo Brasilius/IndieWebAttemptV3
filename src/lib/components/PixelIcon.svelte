@@ -17,7 +17,19 @@
 		| 'folder'
 		| 'zap'
 		| 'pin'
-		| 'disc';
+		| 'disc'
+		| 'sun'
+		| 'cloud'
+		| 'rain'
+		| 'snow'
+		| 'globe'
+		| 'radio'
+		| 'coins'
+		| 'calendar'
+		| 'football'
+		| 'satellite'
+		| 'moon'
+		| 'wind';
 
 	let {
 		name,
@@ -45,7 +57,19 @@
 		folder: 'M1 3h6v1h1v1h7v9H1V3zm2 4v5h10V7H3z',
 		zap: 'M8 1h4L9 6h4l-7 9 2-7H4L8 1z',
 		pin: 'M5 1h6v2h-1v4h2v2H9v5H7V9H4V7h2V3H5V1z',
-		disc: 'M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1zm1 2v1H4v2H3v4h1v2h2v1h4v-1h2v-2h1V6h-1V4h-2V3H6zm1 3h2v1h1v2H9v1H7V9H6V7h1V6z'
+		disc: 'M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1zm1 2v1H4v2H3v4h1v2h2v1h4v-1h2v-2h1V6h-1V4h-2V3H6zm1 3h2v1h1v2H9v1H7V9H6V7h1V6z',
+		sun: 'M7 1h2v2H7V1zm0 12h2v2H7v-2zM1 7h2v2H1V7zm12 0h2v2h-2V7zM3 3h2v2H3V3zm8 0h2v2h-2V3zM3 11h2v2H3v-2zm8 0h2v2h-2v-2zM6 5h4v1h1v4h-1v1H6v-1H5V6h1V5z',
+		cloud: 'M5 4h5v1h2v2h2v1h1v4h-1v1H2v-1H1V9h1V7h2V5h1V4z',
+		rain: 'M5 2h5v1h2v2h2v3h-1v1H2V8H1V6h1V5h2V3h1V2zM4 11h2v3H4v-3zm4 1h2v3H8v-3zm4-1h2v3h-2v-3z',
+		snow: 'M5 2h5v1h2v2h2v3h-1v1H2V8H1V6h1V5h2V3h1V2zM3 11h2v2H3v-2zm4 2h2v2H7v-2zm4-2h2v2h-2v-2z',
+		globe: 'M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1zm1 2v2h4V3H6zM4 5v2h2V5H4zm6 0v2h2V5h-2zM3 8v2h3V8H3zm4 0v2h2V8H7zm3 0v2h3V8h-3zm-4 3v2h4v-2H6z',
+		radio: 'M3 2h10v2H5v2h9v8H2V6h1V2zm1 6v4h4V8H4zm6 0v1h2V8h-2zm0 2v2h2v-2h-2z',
+		coins: 'M4 2h8v1h1v2h-1v1H4V5H3V3h1V2zm0 5h8v1h1v2h-1v1H4v-1H3V8h1V7zm0 5h8v1h1v1H3v-1h1v-1z',
+		calendar: 'M3 1h2v2h6V1h2v2h2v12H1V3h2V1zm0 6v6h10V7H3zm2 2h2v2H5V9zm4 0h2v2H9V9z',
+		football: 'M4 3h8v1h2v2h1v4h-1v2h-2v1H4v-1H2v-2H1V6h1V4h2V3zm2 4v2h1v1h2V9h1V7H9V6H7v1H6z',
+		satellite: 'M1 3h4v4H1V3zm10 6h4v4h-4V9zM6 5h4v4H6V5zm-1 1h1v1H5V6zm5 2h1v1h-1V8zm-3 3h2v2H7v-2z',
+		moon: 'M6 1h4v1H8v2H7v5h1v2h2v2h2v1H6v-1H4v-1H3v-2H2V6h1V4h1V2h2V1z',
+		wind: 'M1 4h9v1h1v2h-1v1H7V6h2V5H1V4zm0 5h12v1h1v2h-1v1h-3v-2h2v-1H1V9zm0 3h7v2H1v-2z'
 	};
 </script>
 
