@@ -63,7 +63,7 @@ html {
 
 	/* Default Day/Night tokens before explicit data-theme */
 	--bg: light-dark(#EAE6DC, #0E1014);
-	--bg-grain: light-dark(rgba(20, 19, 18, 0.045), rgba(255, 255, 255, 0.035));
+	--bg-pattern: light-dark(rgba(23, 22, 20, 0.085), rgba(0, 229, 209, 0.08));
 	--panel: light-dark(#FAF8F3, #171A21);
 	--panel-2: light-dark(#F1EDE3, #1F242D);
 	--panel-hover: light-dark(#E7E1D3, #272D38);
@@ -113,7 +113,7 @@ html[data-font="clean"] {
 html[data-theme="day"] {
 	color-scheme: light;
 	--bg: #EAE6DC;
-	--bg-grain: rgba(20, 19, 18, 0.045);
+	--bg-pattern: rgba(23, 22, 20, 0.085);
 	--panel: #FAF8F3;
 	--panel-2: #F1EDE3;
 	--panel-hover: #E7E1D3;
@@ -134,7 +134,7 @@ html[data-theme="day"] {
 html[data-theme="night"] {
 	color-scheme: dark;
 	--bg: #0E1014;
-	--bg-grain: rgba(255, 255, 255, 0.035);
+	--bg-pattern: rgba(0, 229, 209, 0.08);
 	--panel: #171A21;
 	--panel-2: #1F242D;
 	--panel-hover: #272D38;
@@ -155,7 +155,7 @@ html[data-theme="night"] {
 html[data-theme="cb-rg-dark"] {
 	color-scheme: dark;
 	--bg: #0A101B;
-	--bg-grain: rgba(200, 217, 242, 0.04);
+	--bg-pattern: rgba(86, 180, 233, 0.09);
 	--panel: #121B2D;
 	--panel-2: #1B2740;
 	--panel-hover: #243352;
@@ -176,7 +176,7 @@ html[data-theme="cb-rg-dark"] {
 html[data-theme="cb-rg-light"] {
 	color-scheme: light;
 	--bg: #E8E1D3;
-	--bg-grain: rgba(17, 24, 39, 0.04);
+	--bg-pattern: rgba(0, 90, 181, 0.09);
 	--panel: #FAF7F0;
 	--panel-2: #EFE8D9;
 	--panel-hover: #E5DCC9;
@@ -197,7 +197,7 @@ html[data-theme="cb-rg-light"] {
 html[data-theme="cb-by-dark"] {
 	color-scheme: dark;
 	--bg: #0D1014;
-	--bg-grain: rgba(225, 232, 238, 0.04);
+	--bg-pattern: rgba(46, 196, 182, 0.085);
 	--panel: #151B22;
 	--panel-2: #1E2630;
 	--panel-hover: #283340;
@@ -218,9 +218,9 @@ html[data-theme="cb-by-dark"] {
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
+	position: relative;
+	isolation: isolate;
 	background-color: var(--bg);
-	background-image: radial-gradient(var(--bg-grain) 1px, transparent 1px);
-	background-size: 10px 10px;
 	color: var(--ink);
 	font-family: var(--font-ui-active);
 	font-size: 13px;
@@ -230,6 +230,32 @@ body {
 	display: flex;
 	flex-direction: column;
 	overflow-x: hidden;
+}
+
+/* Theme-calibrated tilted kei truck pattern behind page content */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-color: var(--bg-pattern);
+	-webkit-mask-image: url('/patterns/kei-truck.svg');
+	mask-image: url('/patterns/kei-truck.svg');
+	-webkit-mask-repeat: repeat;
+	mask-repeat: repeat;
+	-webkit-mask-size: 144px 144px;
+	mask-size: 144px 144px;
+}
+
+/* Prevent flash before client hydrates cached recruiter mode or first-visit intro gate */
+html[data-mode="unset"]:not([data-mode-ready="true"]) body::after,
+html[data-mode="recruiter"]:not([data-mode-ready="true"]) body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 2500;
+	background-color: var(--bg);
 }
 
 html[data-font="clean"] body {

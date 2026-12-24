@@ -19,6 +19,17 @@
 				if (f === 'clean' || f === 'pixel') {
 					document.documentElement.dataset.font = f;
 				}
+				const params = new URLSearchParams(window.location.search);
+				const pm = params.get('mode');
+				const forceIntro = params.get('intro') === '1';
+				const m = localStorage.getItem('site-mode');
+				if (pm === 'normal' || pm === 'recruiter') {
+					document.documentElement.dataset.mode = pm;
+				} else if (forceIntro || (m !== 'normal' && m !== 'recruiter')) {
+					document.documentElement.dataset.mode = 'unset';
+				} else {
+					document.documentElement.dataset.mode = m;
+				}
 			} catch {}
 		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />

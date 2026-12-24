@@ -1,13 +1,22 @@
 <script lang="ts">
 	import '@fontsource/departure-mono';
 	import '../app.css';
+	import { onMount } from 'svelte';
 	import favicon from '$lib/assets/favicon.svg';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import RecruiterNav from '$lib/components/RecruiterNav.svelte';
+	import RecruiterFooter from '$lib/components/RecruiterFooter.svelte';
+	import IntroGate from '$lib/components/IntroGate.svelte';
+	import { siteMode } from '$lib/mode.svelte';
 	import type { LayoutData } from './$types';
 	import type { Snippet } from 'svelte';
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();
+
+	onMount(() => {
+		siteMode.init();
+	});
 </script>
 
 <svelte:head>
@@ -25,8 +34,18 @@
 	<meta name="twitter:image" content="https://nielslarsen.dev/og-image.png" />
 </svelte:head>
 
-<Nav searchItems={data.searchItems} />
-<main>
-	{@render children()}
-</main>
-<Footer />
+{#if siteMode.introOpen}
+	<IntroGate />
+{:else if siteMode.mode === 'recruiter'}
+	<RecruiterNav />
+	<main>
+		{@render children()}
+	</main>
+	<RecruiterFooter />
+{:else}
+	<Nav searchItems={data.searchItems} />
+	<main>
+		{@render children()}
+	</main>
+	<Footer />
+{/if}

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { siteMode } from '$lib/mode.svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
 	import type { PageData } from './$types';
 
@@ -132,7 +133,9 @@
 		<!-- Center Reading Column -->
 		<article class="article-sheet" id="top">
 			<div class="article-bar">
-				<a href="/projects" class="back-link">&lt; ALL PROJECTS</a>
+				<a href={siteMode.mode === 'recruiter' ? '/' : '/projects'} class="back-link">
+					{siteMode.mode === 'recruiter' ? '< BACK TO BRIEFING' : '< ALL PROJECTS'}
+				</a>
 				<span class="sticker s2">PROJECT LOG</span>
 			</div>
 
@@ -150,7 +153,9 @@
 			<footer class="post-footer">
 				<hr />
 				<div class="post-nav">
-					<a href="/projects" class="action-btn">&lt; BACK TO PROJECTS</a>
+					<a href={siteMode.mode === 'recruiter' ? '/' : '/projects'} class="action-btn">
+						{siteMode.mode === 'recruiter' ? '< BACK TO BRIEFING' : '< BACK TO PROJECTS'}
+					</a>
 					<a href="#top" class="action-btn">TOP ^</a>
 				</div>
 			</footer>

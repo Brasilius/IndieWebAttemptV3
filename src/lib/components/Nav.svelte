@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
+	import { siteMode } from '$lib/mode.svelte';
 	import PixelLogo from './PixelLogo.svelte';
 	import PixelIcon, { type PixelIconName } from './PixelIcon.svelte';
 	import ThemePicker from './ThemePicker.svelte';
@@ -151,6 +152,21 @@
 			</div>
 
 			<div class="mast-actions">
+				<button
+					type="button"
+					class="action-btn recruiter-btn"
+					onclick={() => {
+						siteMode.choose('recruiter');
+						const p = $page.url.pathname;
+						if (p !== '/' && !p.startsWith('/projects') && p !== '/resume') {
+							goto('/');
+						}
+					}}
+					title="Switch to condensed Recruiter Mode"
+				>
+					<PixelIcon name="user" size={14} />
+					<span>recruiter</span>
+				</button>
 				<a class="action-btn resume-btn" href="/resume">
 					<PixelIcon name="doc" size={14} />
 					<span>resume.pdf</span>
@@ -320,7 +336,8 @@
 		gap: 6px;
 		flex-shrink: 0;
 	}
-	.resume-btn {
+	.resume-btn,
+	.recruiter-btn {
 		min-height: 38px;
 	}
 
@@ -379,7 +396,8 @@
 		.logo-box {
 			width: 64px;
 		}
-		.resume-btn {
+		.resume-btn,
+		.recruiter-btn {
 			padding: 0 8px;
 			font-size: 10px;
 		}
