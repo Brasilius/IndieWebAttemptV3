@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { Tabs } from 'bits-ui';
 	import { getMediaPolicy } from '$lib/media-policy';
+	import { siteMode } from '$lib/mode.svelte';
+	import RecruiterView from '$lib/components/RecruiterView.svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
 	import StarFinder from '$lib/components/StarFinder.svelte';
 	import SteamShelf from '$lib/components/SteamShelf.svelte';
@@ -38,10 +39,11 @@
 	let activeTab = $state<FeedCat>('all');
 	let currentPage = $state(0);
 	let staticVideoMode = $state(false);
-	let heroVideoEl: HTMLVideoElement | undefined;
+	let heroVideoEl = $state<HTMLVideoElement | undefined>();
 	let worldData = $state<WorldPayload | null>(null);
 	let worldLoading = $state(true);
 	let worldDeferred = $state(false);
+	let worldInitialized = false;
 
 	async function loadWorldWidgets() {
 		worldDeferred = false;
@@ -131,13 +133,18 @@
 		'svelte-portfolio': '/Framework.jpg'
 	};
 
-	onMount(() => {
+	$effect(() => {
+		if (!siteMode.ready || siteMode.introOpen || siteMode.mode !== 'normal') return;
+
 		const { slowConnection, reducedMotion } = getMediaPolicy();
-		if (slowConnection) {
-			worldDeferred = true;
-			worldLoading = false;
-		} else {
-			loadWorldWidgets();
+		if (!worldInitialized) {
+			worldInitialized = true;
+			if (slowConnection) {
+				worldDeferred = true;
+				worldLoading = false;
+			} else {
+				loadWorldWidgets();
+			}
 		}
 
 		if (reducedMotion || slowConnection) {
@@ -156,13 +163,16 @@
 </script>
 
 <svelte:head>
-	<title>Leo | making things fly!</title>
+	<title>{siteMode.mode === 'recruiter' ? 'Leo | Recruiter Briefing' : 'Leo | making things fly!'}</title>
 	<meta name="description" content="Personal site and digital garden." />
 	<meta property="og:title" content="Leo | making things fly!" />
 	<meta property="og:description" content="Aerospace engineer by trade, computer enthusiast by passion." />
 	<meta property="og:url" content="https://nielslarsen.dev/" />
 </svelte:head>
 
+{#if siteMode.mode === 'recruiter'}
+	<RecruiterView projects={data.projects} />
+{:else}
 <div class="portal-wrap">
 	<div class="portal-grid">
 		<!-- LEFT RAIL: Directory, Spotify Rotation, Topic Tags, Daily Rig, Socials -->
@@ -598,6 +608,7 @@
 		</aside>
 	</div>
 </div>
+{/if}
 
 <style>
 	.portal-grid {

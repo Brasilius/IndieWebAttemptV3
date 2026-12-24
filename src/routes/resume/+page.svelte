@@ -1,53 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
+	import ResumeViewer from '$lib/components/ResumeViewer.svelte';
 
 	let isFirefoxIOS = $state(false);
-	let pdfContainer: HTMLDivElement | undefined;
-	let loading = $state(true);
-	let loadError = $state(false);
+	let viewerStatus = $state<'loading' | 'ready' | 'error'>('loading');
 
-	onMount(async () => {
+	onMount(() => {
 		isFirefoxIOS = /FxiOS/.test(navigator.userAgent);
-
-		try {
-			const pdfjsLib = await import('pdfjs-dist');
-			pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-				'pdfjs-dist/build/pdf.worker.min.mjs',
-				import.meta.url
-			).href;
-
-			const pdf = await pdfjsLib.getDocument('/resume.pdf').promise;
-			if (!pdfContainer) return;
-			const containerWidth = pdfContainer.clientWidth || 800;
-
-			for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-				const page = await pdf.getPage(pageNum);
-				const unscaled = page.getViewport({ scale: 1 });
-				const scale = containerWidth / unscaled.width;
-				const viewport = page.getViewport({ scale });
-
-				const canvas = document.createElement('canvas');
-				canvas.width = viewport.width;
-				canvas.height = viewport.height;
-				canvas.style.width = '100%';
-				canvas.style.height = 'auto';
-				canvas.style.display = 'block';
-				if (pageNum > 1) canvas.style.marginTop = '12px';
-
-				pdfContainer.appendChild(canvas);
-				const ctx = canvas.getContext('2d');
-				if (ctx) {
-					await page.render({ canvasContext: ctx, viewport, canvas }).promise;
-				}
-			}
-
-			loading = false;
-		} catch (e) {
-			console.error('PDF load error:', e);
-			loadError = true;
-			loading = false;
-		}
 	});
 </script>
 
@@ -95,17 +55,10 @@
 					<PixelIcon name="doc" size={13} />
 					<span>DOCUMENT VIEWER</span>
 				</span>
-				<span>{loading ? 'RENDERING...' : loadError ? 'FALLBACK' : 'READY'}</span>
+				<span>{viewerStatus === 'loading' ? 'RENDERING...' : viewerStatus === 'error' ? 'FALLBACK' : 'READY'}</span>
 			</div>
 			<div class="card-body">
-				{#if loadError}
-					<div class="pdf-status">
-						Unable to load PDF inline.
-						<a href="/resume.pdf" download>Download</a> or
-						<a href="/resume.pdf" target="_blank" rel="noopener noreferrer">open in new tab</a>.
-					</div>
-				{/if}
-				<div bind:this={pdfContainer} class="pdf-canvas-container"></div>
+				<ResumeViewer onStatusChange={(s) => (viewerStatus = s)} />
 			</div>
 		</section>
 	</div>
@@ -133,19 +86,6 @@
 	.full-btn {
 		width: 100%;
 		justify-content: space-between;
-	}
-
-	.pdf-status {
-		padding: 2rem;
-		color: var(--ink-muted);
-		text-align: center;
-	}
-	.pdf-status a {
-		color: var(--accent-1);
-		text-decoration: underline;
-	}
-	.pdf-canvas-container {
-		width: 100%;
 	}
 
 	@media (max-width: 820px) {

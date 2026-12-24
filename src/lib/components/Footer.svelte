@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { siteMode } from '$lib/mode.svelte';
+
 	const year = new Date().getFullYear();
 
 	const socials = [
@@ -30,6 +32,7 @@
 					<a class="sticker" href="https://indieweb.org" rel="noopener noreferrer" target="_blank">IndieWeb</a>
 					<a class="sticker" href="https://microformats.org" rel="noopener noreferrer" target="_blank">microformats</a>
 					<a class="sticker" href="/sitemap.xml">sitemap</a>
+					<button type="button" class="sticker" onclick={() => siteMode.replayIntro()}>intro</button>
 				</div>
 
 				<nav class="socials" aria-label="Social links">
@@ -77,7 +80,8 @@
 		flex-wrap: wrap;
 		gap: 5px;
 	}
-	.badges a:hover {
+	.badges a:hover,
+	.badges button:hover {
 		background: var(--accent-3);
 		color: var(--on-accent-3);
 	}
