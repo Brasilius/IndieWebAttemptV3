@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
+	import { WidgetSlot } from '$lib/widgets';
 	import type { PageData } from './$types';
 	import type { Post } from '$lib/posts';
 	import type { Project } from '$lib/projects';
@@ -161,6 +162,7 @@
 				{/if}
 			</div>
 		</section>
+		<WidgetSlot page="search" slot="bottom" />
 	</div>
 </div>
 

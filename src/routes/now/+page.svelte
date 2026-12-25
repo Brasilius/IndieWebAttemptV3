@@ -1,7 +1,6 @@
 <script lang="ts">
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
-	import StarFinder from '$lib/components/StarFinder.svelte';
-	import SpotifyRotation from '$lib/components/SpotifyRotation.svelte';
+	import { WidgetSlot } from '$lib/widgets';
 </script>
 
 <svelte:head>
@@ -62,8 +61,7 @@
 		</div>
 
 		<aside class="col">
-			<StarFinder />
-			<SpotifyRotation />
+			<WidgetSlot page="now" slot="sidebar" />
 		</aside>
 	</div>
 </div>

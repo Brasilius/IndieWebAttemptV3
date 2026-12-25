@@ -1,7 +1,7 @@
 <script lang="ts">
 	import pfpbanner from '$lib/assets/pfpbanner1.jpg';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
-	import SpotifyRotation from '$lib/components/SpotifyRotation.svelte';
+	import { WidgetSlot } from '$lib/widgets';
 
 	const links = [
 		{ href: 'https://github.com/brasilius', label: '/github', rel: 'me noopener noreferrer' },
@@ -49,6 +49,7 @@
 					</ul>
 				</div>
 			</section>
+			<WidgetSlot page="about" slot="left" />
 		</aside>
 
 		<!-- Bio -->
@@ -91,7 +92,7 @@
 
 		<!-- Right flank widget so zero space is wasted -->
 		<aside class="col">
-			<SpotifyRotation />
+			<WidgetSlot page="about" slot="right" />
 		</aside>
 	</div>
 </div>

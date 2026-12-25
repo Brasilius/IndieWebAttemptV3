@@ -3,6 +3,7 @@
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
 	import SteamShelf from '$lib/components/SteamShelf.svelte';
 	import XurSprite from '$lib/components/XurSprite.svelte';
+	import { WidgetSlot } from '$lib/widgets';
 	import {
 		MAX_GUESSES,
 		STORAGE_KEY,
@@ -378,6 +379,8 @@
 			</p>
 		</div>
 	</section>
+
+	<WidgetSlot page="games" slot="bottom" />
 </div>
 
 <style>
