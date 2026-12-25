@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
 	import ResumeViewer from '$lib/components/ResumeViewer.svelte';
+	import { WidgetSlot } from '$lib/widgets';
 
 	let isFirefoxIOS = $state(false);
 	let viewerStatus = $state<'loading' | 'ready' | 'error'>('loading');
@@ -47,6 +48,7 @@
 					</a>
 				</div>
 			</section>
+			<WidgetSlot page="resume" slot="sidebar" />
 		</aside>
 
 		<section class="card framed-secondary">

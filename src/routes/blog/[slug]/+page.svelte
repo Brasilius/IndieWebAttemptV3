@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
+	import { WidgetSlot } from '$lib/widgets';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -118,6 +119,7 @@
 					</div>
 				</section>
 			{/if}
+			<WidgetSlot page="blogPost" slot="left" />
 		</aside>
 
 		<!-- Center Reading Column -->
@@ -209,6 +211,7 @@
 					</div>
 				</div>
 			</section>
+			<WidgetSlot page="blogPost" slot="right" />
 		</aside>
 	</div>
 </div>

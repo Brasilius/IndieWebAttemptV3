@@ -27,9 +27,14 @@ export const load: LayoutLoad = async () => {
 		}))
 	];
 
+	const tagSet = new Set<string>();
+	for (const p of posts) p.tags?.forEach((t) => tagSet.add(t));
+	for (const p of projects) p.tags?.forEach((t) => tagSet.add(t));
+
 	return {
 		searchItems,
 		postCount: posts.length,
-		projectCount: projects.length
+		projectCount: projects.length,
+		allTags: [...tagSet].slice(0, 10)
 	};
 };

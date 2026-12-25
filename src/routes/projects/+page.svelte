@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
+	import { WidgetSlot } from '$lib/widgets';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -70,6 +71,7 @@
 					</div>
 				</div>
 			</section>
+			<WidgetSlot page="projects" slot="sidebar" />
 		</aside>
 
 		<div class="col">

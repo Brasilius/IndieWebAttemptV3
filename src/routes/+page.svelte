@@ -4,20 +4,7 @@
 	import { siteMode } from '$lib/mode.svelte';
 	import RecruiterView from '$lib/components/RecruiterView.svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
-	import StarFinder from '$lib/components/StarFinder.svelte';
-	import SteamShelf from '$lib/components/SteamShelf.svelte';
-	import SpotifyRotation from '$lib/components/SpotifyRotation.svelte';
-	import NewsWire from '$lib/components/NewsWire.svelte';
-	import WorldWeather from '$lib/components/WorldWeather.svelte';
-	import FxTicker from '$lib/components/FxTicker.svelte';
-	import SverigesRadioCard from '$lib/components/SverigesRadioCard.svelte';
-	import HolidaysCard from '$lib/components/HolidaysCard.svelte';
-	import OuSoonersCard from '$lib/components/OuSoonersCard.svelte';
-	import IssTrackerCard from '$lib/components/IssTrackerCard.svelte';
-	import LaunchManifestCard from '$lib/components/LaunchManifestCard.svelte';
-	import SpaceWeatherMoonCard from '$lib/components/SpaceWeatherMoonCard.svelte';
-	import LaAirQualityCard from '$lib/components/LaAirQualityCard.svelte';
-	import type { WorldPayload } from '$lib/world-types';
+	import { WidgetSlot } from '$lib/widgets';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -40,22 +27,6 @@
 	let currentPage = $state(0);
 	let staticVideoMode = $state(false);
 	let heroVideoEl = $state<HTMLVideoElement | undefined>();
-	let worldData = $state<WorldPayload | null>(null);
-	let worldLoading = $state(true);
-	let worldDeferred = $state(false);
-	let worldInitialized = false;
-
-	async function loadWorldWidgets() {
-		worldDeferred = false;
-		worldLoading = true;
-		try {
-			const res = await fetch('/api/world');
-			if (res.ok) {
-				worldData = (await res.json()) as WorldPayload;
-			}
-		} catch {}
-		worldLoading = false;
-	}
 
 	function shortDate(d: string) {
 		const dt = new Date(d);
@@ -119,13 +90,6 @@
 		return `Showing ${start}-${end} of ${filteredFeed.length}`;
 	});
 
-	let allTags = $derived.by(() => {
-		const set = new Set<string>();
-		for (const p of data.posts) p.tags?.forEach((t) => set.add(t));
-		for (const p of data.projects) p.tags?.forEach((t) => set.add(t));
-		return [...set].slice(0, 10);
-	});
-
 	let homeProjects = $derived(data.projects.slice(0, MAX_HOME_PROJECTS));
 
 	const thumbOverrides: Record<string, string> = {
@@ -137,16 +101,6 @@
 		if (!siteMode.ready || siteMode.introOpen || siteMode.mode !== 'normal') return;
 
 		const { slowConnection, reducedMotion } = getMediaPolicy();
-		if (!worldInitialized) {
-			worldInitialized = true;
-			if (slowConnection) {
-				worldDeferred = true;
-				worldLoading = false;
-			} else {
-				loadWorldWidgets();
-			}
-		}
-
 		if (reducedMotion || slowConnection) {
 			staticVideoMode = true;
 			heroVideoEl?.pause();
@@ -175,142 +129,9 @@
 {:else}
 <div class="portal-wrap">
 	<div class="portal-grid">
-		<!-- LEFT RAIL: Directory, Spotify Rotation, Topic Tags, Daily Rig, Socials -->
+		<!-- LEFT RAIL: Universal Widget Slot (configured in $lib/widgets/config.ts) -->
 		<aside class="col col-left">
-			<section class="card">
-				<div class="card-head">
-					<span class="card-head-title">
-						<PixelIcon name="folder" size={13} />
-						<span>DIRECTORY</span>
-					</span>
-					<span>07</span>
-				</div>
-				<div class="card-body" style="padding:4px 8px;">
-					<ul class="dir-list">
-						<li>
-							<a href="/projects">
-								<span class="card-head-title"><PixelIcon name="rocket" size={12} /> /projects</span>
-								<span class="count-pill">{String(data.projects.length).padStart(2, '0')}</span>
-							</a>
-						</li>
-						<li>
-							<a href="/blog">
-								<span class="card-head-title"><PixelIcon name="book" size={12} /> /blog</span>
-								<span class="count-pill">{String(data.posts.length).padStart(2, '0')}</span>
-							</a>
-						</li>
-						<li>
-							<a href="/games">
-								<span class="card-head-title"><PixelIcon name="gamepad" size={12} /> /games</span>
-								<span class="count-pill">HUB</span>
-							</a>
-						</li>
-						<li>
-							<a href="/now">
-								<span class="card-head-title"><PixelIcon name="clock" size={12} /> /now</span>
-								<span class="count-pill">LOG</span>
-							</a>
-						</li>
-						<li>
-							<a href="/resume">
-								<span class="card-head-title"><PixelIcon name="doc" size={12} /> /resume</span>
-								<span class="count-pill">PDF</span>
-							</a>
-						</li>
-						<li>
-							<a href="/about">
-								<span class="card-head-title"><PixelIcon name="user" size={12} /> /about</span>
-								<span class="count-pill">BIO</span>
-							</a>
-						</li>
-						<li>
-							<a href="/search">
-								<span class="card-head-title"><PixelIcon name="search" size={12} /> /search</span>
-								<span class="count-pill">ALL</span>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</section>
-
-			<SpotifyRotation />
-
-			<SverigesRadioCard radio={worldData?.radio ?? null} loading={worldLoading} />
-
-			<HolidaysCard calendar={worldData?.calendar ?? null} loading={worldLoading} />
-
-			<section class="card">
-				<div class="card-head accent-3">
-					<span class="card-head-title">
-						<PixelIcon name="tag" size={13} />
-						<span>TOPIC TAGS</span>
-					</span>
-					<span>FILTER</span>
-				</div>
-				<div class="card-body">
-					<div class="tag-rack">
-						{#each allTags as tag, i}
-							<a
-								href={`/search?q=${encodeURIComponent(tag)}`}
-								class={`sticker ${['s1 tilt-l', 's2 tilt-r', 's3', 's4 tilt-l', ''][i % 5]}`}
-							>
-								{tag}
-							</a>
-						{/each}
-					</div>
-				</div>
-			</section>
-
-			<section class="card">
-				<div class="card-head">
-					<span class="card-head-title">
-						<PixelIcon name="term" size={13} />
-						<span>DAILY RIG</span>
-					</span>
-					<span>SPEC</span>
-				</div>
-				<div class="card-body">
-					<table class="kv">
-						<tbody>
-							<tr><th>LAPTOP</th><td>Framework 13 / Fedora</td></tr>
-							<tr><th>DESKTOP</th><td>7800X3D + RX 9070 XT</td></tr>
-							<tr><th>BOARD</th><td>HHKB Studio Snow</td></tr>
-							<tr><th>TOOLS</th><td><a href="/blog/tools-i-use" class="inline-link">full setup &gt;</a></td></tr>
-						</tbody>
-					</table>
-				</div>
-			</section>
-
-			<section class="card">
-				<div class="card-head">
-					<span class="card-head-title">
-						<PixelIcon name="signal" size={13} />
-						<span>SOCIALS</span>
-					</span>
-					<span>LINKS</span>
-				</div>
-				<div class="card-body socials-stack">
-					<p class="replace-me" style="font-size:11px;">follow me!</p>
-					<a
-						class="action-btn full-btn"
-						href="https://www.instagram.com/leoo.dev/"
-						rel="me noopener noreferrer"
-						target="_blank"
-					>
-						<span>Instagram @leoo.dev</span>
-						<PixelIcon name="arrow" size={12} />
-					</a>
-					<a
-						class="action-btn full-btn"
-						href="https://github.com/brasilius"
-						rel="me noopener noreferrer"
-						target="_blank"
-					>
-						<span>GitHub /Brasilius</span>
-						<PixelIcon name="arrow" size={12} />
-					</a>
-				</div>
-			</section>
+			<WidgetSlot page="home" slot="left" />
 		</aside>
 
 		<!-- CENTER RAIL: Tabbed Portal Feed + Rocket Launch Hero + Active Projects + Stuff I Like Building With -->
@@ -415,25 +236,8 @@
 				</Tabs.Root>
 			</section>
 
-			<!-- Sweden & Brazil News Wire (Aftonbladet + G1) -->
-			<NewsWire
-				items={worldData?.news ?? []}
-				loading={worldLoading}
-				deferred={worldDeferred}
-				onLoad={loadWorldWidgets}
-			/>
-
-			<!-- FX Rates (USD / SEK / BRL) -->
-			<FxTicker quotes={worldData?.fx ?? []} loading={worldLoading} />
-
-			<!-- OU Sooners Football + LA Air Quality (left) & Orbital Launch Manifest (right) -->
-			<div class="dual-widget-row">
-				<div class="dual-subcol">
-					<OuSoonersCard data={worldData?.ouFootball ?? null} loading={worldLoading} />
-					<LaAirQualityCard air={worldData?.airQuality ?? null} loading={worldLoading} />
-				</div>
-				<LaunchManifestCard launches={worldData?.launches ?? []} loading={worldLoading} />
-			</div>
+			<!-- Center Mid Universal Widget Slot -->
+			<WidgetSlot page="home" slot="centerMid" />
 
 			<!-- Active Projects -->
 			<section class="card">
@@ -480,131 +284,13 @@
 				</div>
 			</section>
 
-			<!-- Stuff I Like Building With -->
-			<section class="card">
-				<div class="card-head accent-2">
-					<span class="card-head-title">
-						<PixelIcon name="wrench" size={13} />
-						<span>STUFF I LIKE BUILDING WITH</span>
-					</span>
-					<span>STACK</span>
-				</div>
-				<div class="card-body build-grid">
-					<div>
-						<p class="replace-me" style="margin-bottom:8px;">bits and bobs that make me productive!</p>
-						<div class="tag-rack">
-							<span class="sticker s1">FEA</span>
-							<span class="sticker s2">CFD</span>
-							<span class="sticker s3">ASTRO</span>
-							<span class="sticker s4">RF / SNR</span>
-							<span class="sticker">EMBEDDED</span>
-							<span class="sticker s2">SVELTE 5</span>
-							<span class="sticker">FEDORA</span>
-						</div>
-					</div>
-					<table class="kv">
-						<tbody>
-							<tr><th>SITE</th><td>SvelteKit 2 + Svelte 5</td></tr>
-							<tr><th>FONT</th><td>Departure Mono</td></tr>
-							<tr><th>CONTENT</th><td>mdsvex + TypeScript</td></tr>
-							<tr><th>HOST</th><td>nielslarsen.dev</td></tr>
-						</tbody>
-					</table>
-				</div>
-			</section>
+			<!-- Center Bottom Universal Widget Slot -->
+			<WidgetSlot page="home" slot="centerBottom" />
 		</div>
 
-		<!-- RIGHT RAIL: Astronomy Stack + World Clocks/WX + /now + Full Games Hub -->
+		<!-- RIGHT RAIL: Universal Widget Slot (configured in $lib/widgets/config.ts) -->
 		<aside class="col">
-			<StarFinder />
-
-			<IssTrackerCard iss={worldData?.iss ?? null} loading={worldLoading} />
-
-			<SpaceWeatherMoonCard
-				spaceWeather={worldData?.spaceWeather ?? null}
-				loading={worldLoading}
-			/>
-
-			<WorldWeather cities={worldData?.weather ?? []} loading={worldLoading} />
-
-			<section class="card">
-				<div class="card-head accent-3">
-					<span class="card-head-title">
-						<PixelIcon name="clock" size={13} />
-						<span>/NOW</span>
-					</span>
-					<a href="/now" class="now-more">FULL LOG &gt;</a>
-				</div>
-				<div class="card-body">
-					<table class="kv">
-						<tbody>
-							<tr><th>READING</th><td>The Fourth Wing</td></tr>
-							<tr><th>BUILDING</th><td>Resilient radio systems</td></tr>
-							<tr><th>LEARNING</th><td>SNR and Latency</td></tr>
-							<tr><th>AUDIO</th><td>Hiring Eddie / The Peace</td></tr>
-							<tr><th>LOC</th><td>El Segundo</td></tr>
-						</tbody>
-					</table>
-				</div>
-			</section>
-
-			<!-- Reworked Games Hub -->
-			<section class="card framed-primary">
-				<div class="card-head accent-1">
-					<span class="card-head-title">
-						<PixelIcon name="gamepad" size={13} />
-						<span>GAMES</span>
-					</span>
-					<a href="/games" class="games-all">ALL &gt;</a>
-				</div>
-				<div class="card-body">
-					<SteamShelf />
-
-					<ul class="games-opinions">
-						<li>
-							<div class="game-op-row">
-								<strong>THE FINALS</strong>
-								<span class="sticker s1">OPINION</span>
-							</div>
-							<span class="replace-me" style="font-size:11px;">destructable environments!</span>
-						</li>
-						<li>
-							<div class="game-op-row">
-								<strong>Easy Delivery Co.</strong>
-								<span class="sticker s2">PLAYING</span>
-							</div>
-							<span class="replace-me" style="font-size:11px;">meta vibes pick.</span>
-						</li>
-						<li>
-							<div class="game-op-row">
-								<strong>Megabonk</strong>
-								<span class="sticker s3">NOTES</span>
-							</div>
-							<span class="replace-me" style="font-size:11px;">we all knew it was Dani.</span>
-						</li>
-					</ul>
-
-					<a href="/games#d2-wordle" class="legacy-banner">
-						<div style="min-width:0;">
-							<div class="legacy-head">
-								<span class="sticker">LEGACY</span>
-								<strong style="font-size:11px;">D2 Wordle</strong>
-							</div>
-							<div class="legacy-tiles" aria-hidden="true">
-								<span class="legacy-tile hit">T</span>
-								<span class="legacy-tile">H</span>
-								<span class="legacy-tile near">O</span>
-								<span class="legacy-tile">R</span>
-								<span class="legacy-tile hit">N</span>
-							</div>
-						</div>
-						<span class="sticker s2">
-							<span>PLAY</span>
-							<PixelIcon name="arrow" size={10} />
-						</span>
-					</a>
-				</div>
-			</section>
+			<WidgetSlot page="home" slot="right" />
 		</aside>
 	</div>
 </div>
@@ -624,27 +310,8 @@
 		min-width: 0;
 	}
 
-	.inline-link {
-		color: var(--accent-1);
-		font-weight: 700;
-	}
 	.head-link {
 		color: var(--accent-1);
-	}
-	.now-more,
-	.games-all {
-		font-size: 10px;
-		text-decoration: underline;
-		text-underline-offset: 2px;
-	}
-
-	.socials-stack {
-		display: grid;
-		gap: 6px;
-	}
-	.full-btn {
-		width: 100%;
-		justify-content: space-between;
 	}
 
 	/* Bits UI Tabs Styling */
@@ -891,93 +558,6 @@
 		overflow: hidden;
 	}
 
-	.build-grid {
-		display: grid;
-		grid-template-columns: 1.2fr 1fr;
-		gap: 12px;
-		align-items: start;
-	}
-
-	.dual-widget-row {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 10px;
-		align-items: stretch;
-	}
-	.dual-subcol {
-		display: grid;
-		gap: 10px;
-		min-width: 0;
-		align-content: start;
-	}
-
-	/* Games Card Internals */
-	.games-opinions {
-		list-style: none;
-		margin: 8px 0;
-		border-top: 1px solid var(--hairline);
-		border-bottom: 1px solid var(--hairline);
-	}
-	.games-opinions li {
-		padding: 6px 2px;
-		border-bottom: 1px solid var(--hairline);
-		display: grid;
-		gap: 2px;
-	}
-	.games-opinions li:last-child {
-		border-bottom: none;
-	}
-	.game-op-row {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 6px;
-		font-size: 11px;
-	}
-
-	.legacy-banner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 8px;
-		padding: 7px 8px;
-		background: var(--panel-2);
-		border: 1.5px dashed var(--hairline);
-		border-radius: var(--radius-chip);
-	}
-	.legacy-banner:hover {
-		border-color: var(--frame-accent);
-	}
-	.legacy-head {
-		display: flex;
-		align-items: center;
-		gap: 5px;
-	}
-	.legacy-tiles {
-		display: flex;
-		gap: 2px;
-		margin-top: 4px;
-	}
-	.legacy-tile {
-		width: 16px;
-		height: 16px;
-		display: grid;
-		place-items: center;
-		font-size: 9px;
-		font-weight: 700;
-		border-radius: 2px;
-		background: var(--panel);
-		color: var(--ink-muted);
-	}
-	.legacy-tile.hit {
-		background: var(--accent-3);
-		color: var(--on-accent-3);
-	}
-	.legacy-tile.near {
-		background: var(--accent-4);
-		color: #171614;
-	}
-
 	/* Responsive Breakpoints (Desktop -> Unfolded Foldables -> Phones -> Folded Cover Screens) */
 	@media (max-width: 1080px) {
 		.portal-grid {
@@ -1000,9 +580,7 @@
 		.portal-grid > .col-left {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.proj-grid,
-		.build-grid,
-		.dual-widget-row {
+		.proj-grid {
 			grid-template-columns: 1fr;
 		}
 	}
