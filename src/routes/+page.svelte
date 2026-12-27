@@ -585,13 +585,21 @@
 		}
 	}
 
-	@media (max-width: 380px) {
+	@media (max-width: 520px) {
 		.portal-grid > .col-left {
 			grid-template-columns: 1fr;
 		}
 		:global(.portal-tab) {
-			font-size: 9px;
+			min-height: 36px;
+			font-size: 10px;
 			padding: 6px 2px;
+		}
+	}
+
+	@media (max-width: 380px) {
+		:global(.portal-tab) {
+			font-size: 9px;
+			padding: 5px 2px;
 		}
 		.feed-split {
 			padding: 8px;

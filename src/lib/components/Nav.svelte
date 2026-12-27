@@ -198,6 +198,7 @@
 
 	.header-stack {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 8px;
 	}
 
@@ -211,6 +212,8 @@
 		border-radius: var(--radius-frame);
 		padding: 8px 12px;
 		position: relative;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.logo-link {
@@ -376,12 +379,19 @@
 			padding-bottom: 8px;
 		}
 		.masthead {
-			grid-template-columns: auto 1fr;
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: 8px;
 			row-gap: 8px;
 			padding: 8px 10px;
 		}
 		.mast-actions {
 			justify-self: end;
+			justify-content: flex-end;
+			flex-wrap: wrap;
+			flex-shrink: 1;
+			min-width: 0;
+			max-width: 100%;
+			gap: 5px;
 		}
 		.search-wrap {
 			grid-column: 1 / -1;
@@ -392,22 +402,90 @@
 		}
 	}
 
-	@media (max-width: 380px) {
+	@media (max-width: 520px) {
+		.header-stack {
+			gap: 6px;
+		}
+		.logo-link {
+			min-height: 36px;
+			padding: 2px;
+		}
 		.logo-box {
-			width: 64px;
+			width: 58px;
+		}
+		.mast-actions {
+			gap: 4px;
 		}
 		.resume-btn,
 		.recruiter-btn {
-			padding: 0 8px;
+			min-height: 34px;
+			padding: 0 7px;
 			font-size: 10px;
+			gap: 4px;
+		}
+		.search-bar input {
+			padding: 7px 9px;
+			font-size: 12px;
+		}
+		.search-submit {
+			min-height: 34px;
+			padding: 0 10px;
+			font-size: 10px;
+			gap: 4px;
 		}
 		.service-strip {
 			gap: 4px;
 		}
 		.svc-link {
+			min-height: 34px;
 			font-size: 10px;
-			padding: 5px 2px;
+			padding: 5px 3px;
 			gap: 3px;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.masthead {
+			padding: 7px 8px;
+			column-gap: 6px;
+			row-gap: 7px;
+		}
+		.logo-box {
+			width: 50px;
+		}
+		.mast-actions {
+			gap: 3px;
+		}
+		.resume-btn,
+		.recruiter-btn {
+			min-height: 32px;
+			padding: 0 6px;
+			font-size: 9.5px;
+			gap: 3px;
+		}
+		.svc-link {
+			min-height: 32px;
+			font-size: 9.5px;
+			padding: 4px 2px;
+			gap: 2px;
+		}
+	}
+
+	@media (max-width: 340px) {
+		.logo-box {
+			width: 44px;
+		}
+		.resume-btn :global(svg),
+		.recruiter-btn :global(svg) {
+			display: none;
+		}
+		.resume-btn,
+		.recruiter-btn {
+			padding: 0 5px;
+			font-size: 9px;
+		}
+		.svc-link {
+			font-size: 9px;
 		}
 	}
 </style>

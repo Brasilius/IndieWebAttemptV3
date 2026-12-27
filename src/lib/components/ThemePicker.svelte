@@ -415,10 +415,31 @@
 		justify-content: space-between;
 	}
 
-	@media (max-width: 380px) {
+	@media (max-width: 520px) {
 		:global(.theme-trigger-btn) {
+			min-height: 34px;
 			padding: 0 8px;
 			font-size: 10px;
+			gap: 4px;
+		}
+	}
+
+	@media (max-width: 380px) {
+		:global(.theme-trigger-btn) {
+			min-height: 32px;
+			padding: 0 6px;
+			font-size: 9.5px;
+			gap: 3px;
+		}
+	}
+
+	@media (max-width: 340px) {
+		:global(.theme-trigger-btn svg) {
+			display: none;
+		}
+		:global(.theme-trigger-btn) {
+			padding: 0 6px;
+			font-size: 9px;
 		}
 	}
 </style>
