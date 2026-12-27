@@ -209,7 +209,8 @@
 		width: 100%;
 		max-width: 1200px;
 		margin-inline: auto;
-		padding-inline: 10px;
+		padding-left: max(10px, env(safe-area-inset-left));
+		padding-right: max(10px, env(safe-area-inset-right));
 	}
 
 	.recruiter-stack {
@@ -373,7 +374,15 @@
 
 	@media (max-width: 680px) {
 		.recruiter-wrap {
-			padding-inline: 8px;
+			padding-left: max(8px, env(safe-area-inset-left));
+			padding-right: max(8px, env(safe-area-inset-right));
+		}
+	}
+
+	@media (max-width: 380px) {
+		.recruiter-wrap {
+			padding-left: max(6px, env(safe-area-inset-left));
+			padding-right: max(6px, env(safe-area-inset-right));
 		}
 	}
 </style>

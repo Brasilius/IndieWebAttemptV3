@@ -54,7 +54,8 @@
 		width: 100%;
 		max-width: 1200px;
 		margin-inline: auto;
-		padding-inline: 10px;
+		padding-left: max(10px, env(safe-area-inset-left));
+		padding-right: max(10px, env(safe-area-inset-right));
 	}
 
 	.recruiter-masthead {
@@ -105,18 +106,48 @@
 	}
 
 	@media (max-width: 680px) {
+		.recruiter-header {
+			padding-top: calc(8px + env(safe-area-inset-top));
+			padding-bottom: 8px;
+		}
 		.recruiter-wrap {
-			padding-inline: 8px;
+			padding-left: max(8px, env(safe-area-inset-left));
+			padding-right: max(8px, env(safe-area-inset-right));
 		}
 		.recruiter-masthead {
 			padding: 8px 10px;
 		}
 		.logo-box {
-			width: 60px;
+			width: 58px;
+		}
+		.recruiter-actions {
+			gap: 5px;
 		}
 		.recruiter-actions .action-btn {
+			min-height: 34px;
 			padding: 0 8px;
 			font-size: 10px;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.recruiter-wrap {
+			padding-left: max(6px, env(safe-area-inset-left));
+			padding-right: max(6px, env(safe-area-inset-right));
+		}
+		.recruiter-masthead {
+			padding: 7px 8px;
+		}
+		.logo-box {
+			width: 50px;
+		}
+		.recruiter-actions {
+			gap: 4px;
+		}
+		.recruiter-actions .action-btn {
+			min-height: 32px;
+			padding: 0 6px;
+			font-size: 9.5px;
 		}
 	}
 </style>
