@@ -2,6 +2,7 @@
 	import { Tabs } from 'bits-ui';
 	import { getMediaPolicy } from '$lib/media-policy';
 	import { siteMode } from '$lib/mode.svelte';
+	import { videoFocus } from '$lib/video-focus.svelte';
 	import RecruiterView from '$lib/components/RecruiterView.svelte';
 	import PixelIcon from '$lib/components/PixelIcon.svelte';
 	import { WidgetSlot } from '$lib/widgets';
@@ -107,9 +108,18 @@
 			return;
 		}
 
+		if (!videoFocus.focused) {
+			heroVideoEl?.pause();
+			return;
+		}
+
+		if (staticVideoMode) return;
+
 		const attempt = heroVideoEl?.play();
 		if (attempt && typeof attempt.catch === 'function') {
-			attempt.catch(() => {
+			attempt.catch((err: unknown) => {
+				if (err instanceof DOMException && err.name === 'AbortError') return;
+				if (!videoFocus.focused) return;
 				staticVideoMode = true;
 			});
 		}
@@ -164,11 +174,12 @@
 									<video
 										bind:this={heroVideoEl}
 										muted
-										autoplay
+										autoplay={videoFocus.focused && !staticVideoMode}
 										loop
 										playsinline
 										preload="metadata"
 										poster="/teamphoto.jpg"
+										data-video-disabled={staticVideoMode ? 'true' : undefined}
 										onerror={() => {
 											staticVideoMode = true;
 										}}

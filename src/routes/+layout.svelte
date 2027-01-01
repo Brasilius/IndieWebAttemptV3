@@ -2,6 +2,7 @@
 	import '@fontsource/departure-mono';
 	import '../app.css';
 	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import favicon from '$lib/assets/favicon.svg';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
@@ -9,6 +10,7 @@
 	import RecruiterFooter from '$lib/components/RecruiterFooter.svelte';
 	import IntroGate from '$lib/components/IntroGate.svelte';
 	import { siteMode } from '$lib/mode.svelte';
+	import { videoFocus } from '$lib/video-focus.svelte';
 	import type { LayoutData } from './$types';
 	import type { Snippet } from 'svelte';
 
@@ -16,6 +18,11 @@
 
 	onMount(() => {
 		siteMode.init();
+		return videoFocus.init();
+	});
+
+	afterNavigate(() => {
+		videoFocus.sync();
 	});
 </script>
 
