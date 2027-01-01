@@ -26,3 +26,5 @@ vite.config.ts.timestamp-*
 #JUST TO BE DOUBLE SURE.
 node_modules/
 .svelte-kit/
+
+/docs
